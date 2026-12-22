@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<script>document.documentElement.classList.add('js');if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.__top=function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,0);h.style.scrollBehavior=b};window.__top();addEventListener('DOMContentLoaded',window.__top);addEventListener('load',window.__top);addEventListener('pageshow',window.__top);
+(function(){/* keep pulling the page to the top until the visitor scrolls on purpose (browsers and ScrollTrigger may restore an old position late) */
+var user=false,until=Date.now()+20000,mark=function(){user=true};['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,mark,{passive:true,once:true})});
+addEventListener('loader:done',function(){until=Date.now()+2500});
+(function guard(){if(user||Date.now()>until)return;if(window.scrollY>0)window.__top();requestAnimationFrame(guard)})();})();</script>
+<noscript><style>#loader{display:none}body.loading{overflow:auto}</style></noscript>
+<title>Jatin Singh | Video Editor</title>
+<meta name="description" content="Jatin Singh, a video editor in New Delhi with 4 years of experience and 35+ clients. YouTube videos, reels, podcasts, event films and AI ad videos." />
+<meta name="theme-color" content="#09090b" />
+<meta name="claude:search" content="A dark, cinematic personal portfolio for a video editor. A blue sport bike with a rider rendered in 3D rides along a video-editing timeline of clips, audio waveforms and a playhead while the camera moves around it on scroll, with a timecode and speed readout. Sections cover about, editing toolkit, showreel, work history and contact." />
+<link rel="preload" href="models/bike.glb" as="fetch" crossorigin />
+<style>
+  @font-face{font-family:'Display';src:url(fonts/display.woff2) format('woff2');font-weight:800;font-display:swap}
+  @font-face{font-family:'Grotesk';src:url(fonts/grotesk-400.woff2) format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Grotesk';src:url(fonts/grotesk-600.woff2) format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Mono';src:url(fonts/mono.woff2) format('woff2');font-display:swap}
+
+  :root{--bg:#09090b;--bg2:#0e0e11;--card:#141418;--line:#26262d;--text:#f2f2f4;--muted:#8b8b96;--accent:#3d7bff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Grotesk',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+  body.loading{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  main *{min-width:0}
+  img{max-width:100%}
+  h1,h2,h3{font-family:'Display',Impact,sans-serif;font-weight:800;letter-spacing:0;line-height:.92;text-transform:uppercase}
+  .mono{font-family:'Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px;width:100%}
+  .accent{color:var(--accent)}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* ---------- 3D stage ---------- */
+  #stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%)}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  main{position:relative;z-index:2}
+
+  /* ---------- loader ---------- */
+  #loader{position:fixed;inset:0;z-index:200;background:#060607;display:flex;flex-direction:column;justify-content:space-between;padding:32px;transition:opacity .9s ease,visibility .9s}
+  #loader.done{opacity:0;visibility:hidden}
+  #loader .top,#loader .bot{display:flex;justify-content:space-between;gap:16px;color:var(--muted);position:relative;z-index:1}
+  @media (max-width:400px){#loader .top span:last-child{display:none}}
+  /* ignition HUD: tachometer + timecode rings over a hex field, edit timeline filling underneath */
+  #loader{--p:0}
+  #loader .ign{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;pointer-events:none}
+  .ign-svg{width:min(66vh,78vw);height:auto;overflow:visible;font-family:'Mono',monospace}
+  .ign-r1{animation:ignspin 40s linear infinite}.ign-r2{animation:ignspin 18s linear infinite reverse}
+  .ign-r3{animation:ignspin 9s linear infinite}.ign-r4{animation:ignspin 14s linear infinite reverse}
+  .ign-r1,.ign-r2,.ign-r3,.ign-r4{transform-box:fill-box;transform-origin:center}
+  @keyframes ignspin{to{transform:rotate(360deg)}}
+  .ign-hex{animation:ignhex 3s ease-in-out infinite alternate}
+  @keyframes ignhex{from{opacity:.55}to{opacity:1}}
+  #ign-ticks line{stroke:#8b8b96;stroke-width:1.4}#ign-ticks line.mj{stroke:#f2f2f4;stroke-width:2.4}#ign-ticks line.red{stroke:#ff7a1a}
+  #ign-ticks text{fill:#8b8b96;font-size:13px;text-anchor:middle;dominant-baseline:middle}#ign-ticks text.red{fill:#ff7a1a}
+  .ign-big{font-family:'Display',sans-serif;font-weight:800;font-size:64px;fill:#f2f2f4;letter-spacing:-1px}
+  .ign-unit{font-size:11px;fill:#8b8b96;letter-spacing:3px}
+  .ign-tc{font-size:15px;fill:#ff7a1a;letter-spacing:2px}
+  .ign-track{position:relative;width:min(560px,82vw);padding-left:30px}
+  .ign-fill{clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0);display:grid;gap:5px}
+  .ign-lane{position:relative;height:12px}
+  .ign-lane b{position:absolute;left:-30px;top:-1px;font:500 10px 'Mono',monospace;color:#8b8b96}
+  .ign-lane i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#2a66f2,#3d7bff)}
+  .ign-lane.a i{background:linear-gradient(90deg,#1c7a45,#2bd46b);opacity:.8}
+  .ign-lane.fx i{background:linear-gradient(90deg,#c2560f,#ff7a1a);opacity:.85}
+  .ign-head{position:absolute;top:-6px;bottom:-6px;left:calc(30px + var(--p) * (100% - 30px));width:2px;background:#ff7a1a}
+  .ign-head::before{content:"";position:absolute;top:-6px;left:-5px;border:6px solid transparent;border-top-color:#ff7a1a}
+  .ign-msg{color:var(--muted);letter-spacing:.24em;min-height:1.2em}
+  #loader.go .ign-svg{animation:igngo .7s cubic-bezier(.6,0,.4,1) forwards}
+  @keyframes igngo{40%{transform:scale(.96)}100%{transform:scale(1.5);opacity:0}}
+  #loader.go .ign-track,#loader.go .ign-msg{transition:opacity .35s;opacity:0}
+  @media (prefers-reduced-motion:reduce){.ign-r1,.ign-r2,.ign-r3,.ign-r4,.ign-hex{animation:none}#loader.go .ign-svg{animation:none}}
+
+  /* ---------- HUD ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:22px 0;transition:.3s;border-bottom:1px solid transparent}
+  nav.solid{padding:12px 0;background:rgba(9,9,11,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.06)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;max-width:none;padding:0 32px}
+  .logo{font-family:'Display';font-weight:800;font-size:30px;letter-spacing:.06em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:26px;color:var(--muted)}
+  .links a{transition:color .2s}
+  .links a:hover,.links a.active{color:var(--text)}
+  .links a.active::before{content:"[ ";color:var(--accent)}
+  .links a.active::after{content:" ]";color:var(--accent)}
+  .btn{display:inline-block;padding:13px 26px;border-radius:40px;font-weight:600;font-size:14px;transition:background-color .25s,color .25s,transform .25s,box-shadow .25s;cursor:pointer;border:0;font-family:inherit}
+  .btn-red{background:#2a66f2;color:#fff}
+  /* ===== Apple-style glass: frosted body, bevel + emboss, silver "editor" edge; on hover the edge runs blue <-> silver ===== */
+  @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .panel,.skill,.tool,.stat,.work,.poster,.logo-card{position:relative;border:1px solid transparent!important;
+    background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%,rgba(255,255,255,.035)),rgba(16,16,22,.5);
+    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.05),inset 0 -1px 0 rgba(0,0,0,.55),
+      inset 0 22px 30px -26px rgba(255,255,255,.16),inset 0 -22px 30px -24px rgba(0,0,0,.55),0 22px 44px -26px rgba(0,0,0,.75);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .panel,.skill,.tool,.stat{background-image:radial-gradient(120% 90% at var(--mx,20%) var(--my,0%),rgba(61,123,255,0),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%,rgba(255,255,255,.035))}
+  .panel:hover,.skill:hover,.tool:hover,.stat:hover{background-image:radial-gradient(120% 90% at var(--mx,20%) var(--my,0%),rgba(61,123,255,.2),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(255,255,255,.04))}
+  .panel::after,.skill::after,.tool::after,.stat::after,.work::after,.poster::after,.logo-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:3;
+    background:conic-gradient(from var(--ang),rgba(255,255,255,.9),rgba(150,160,180,.18) 18%,rgba(240,244,252,.75) 34%,rgba(120,130,150,.15) 52%,rgba(225,232,246,.8) 68%,rgba(140,150,170,.2) 84%,rgba(255,255,255,.9));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;transition:opacity .35s}
+  .panel:hover::after,.skill:hover::after,.tool:hover::after,.stat:hover::after,.work:hover::after,.poster:hover::after,.logo-card:hover::after{opacity:1;animation:edgeRun 2.6s linear infinite;
+    background:conic-gradient(from var(--ang),#f4f6fb,#3d7bff 16%,#c9d1e2 32%,#2a66f2 50%,#f4f6fb 66%,#6a9aff 82%,#f4f6fb)}
+  @keyframes edgeRun{to{--ang:360deg}}
+  .work::before,.poster::before,.logo-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.6),inset 0 26px 34px -30px rgba(255,255,255,.22),inset 0 -26px 34px -28px rgba(0,0,0,.6)}
+  .panel{border-radius:22px}
+  /* ===== liquid-glass buttons: clear glass pill, specular light that follows the pointer, springy press ===== */
+  .btn-ghost{position:relative;color:var(--text);border:0;isolation:isolate;
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.08));
+    -webkit-backdrop-filter:blur(10px) saturate(180%) brightness(1.08);backdrop-filter:blur(10px) saturate(180%) brightness(1.08);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.14),
+      inset 0 -10px 16px -10px rgba(140,175,255,.35),inset 0 8px 12px -10px rgba(255,255,255,.45),0 10px 26px -12px rgba(0,0,0,.7);
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s}
+  .btn-ghost::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
+    background:radial-gradient(70px 44px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.42),rgba(160,190,255,.12) 45%,transparent 70%)}
+  .btn-ghost::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.9),rgba(150,180,255,.35) 30%,rgba(255,255,255,.15) 55%,rgba(170,200,255,.6) 80%,rgba(255,255,255,.85));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55}
+  .btn-ghost:hover{transform:scale(1.05)}.btn-ghost:hover::before{opacity:1}
+  .btn-ghost:active{transform:scale(.96);transition-duration:.12s}
+
+
+  nav .right{display:flex;align-items:center;gap:10px}
+  .menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(9,9,11,.6);place-items:center;align-content:center;gap:5px;cursor:pointer}
+  .menu-btn i{display:block;width:18px;height:2px;background:var(--text);transition:.3s;margin:0 auto}
+  .menu-btn.open i:first-child{transform:translateY(3.5px) rotate(45deg)} .menu-btn.open i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .mnav{position:fixed;inset:0;z-index:58;background:rgba(9,9,11,.97);display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:6px;opacity:0;visibility:hidden;transition:.35s}
+  .mnav.open{opacity:1;visibility:visible}
+  .mnav a{font-family:'Display';font-weight:800;text-transform:uppercase;font-size:clamp(44px,13vw,72px);line-height:1.05}
+  .mnav a:hover{color:var(--accent)}
+  .hud{position:fixed;z-index:55;pointer-events:none;color:var(--muted);transition:opacity .3s}
+  body.end .hud,body.end .throttle{opacity:0;pointer-events:none}
+  .throttle{position:fixed;right:178px;bottom:26px;z-index:56;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--accent);background:rgba(9,9,11,.7);color:var(--text);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;transition:opacity .3s,background .2s,transform .15s;box-shadow:0 0 0 0 rgba(61,123,255,.5)}
+  .throttle:hover{background:rgba(61,123,255,.18)}
+  .throttle.on{background:var(--accent);transform:scale(.92);box-shadow:0 0 24px rgba(255,120,30,.6);color:#fff}
+  body.dense .hud,body.dense .throttle{opacity:0;pointer-events:none}
+  .hud-sec{left:32px;bottom:calc(28px + env(safe-area-inset-bottom))}
+  .hud-sec b{color:var(--text);font-weight:400}
+  .hud-speed{right:32px;bottom:calc(22px + env(safe-area-inset-bottom));text-align:right}
+  .hud-speed .v{font-family:'Display';font-weight:800;font-size:52px;line-height:.9;color:var(--text)}
+  .hud-speed .g{display:inline-block;border:1px solid var(--line);padding:2px 9px;margin-left:10px;color:var(--accent)}
+  .hud-speed .tc{color:var(--text);font-size:13px;letter-spacing:.08em;margin-bottom:6px;display:flex;align-items:center;gap:8px;justify-content:flex-end}
+  .rec{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:blink 2s infinite}
+  .status{display:inline-flex;align-items:center;gap:8px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 14px;margin-left:18px;background:rgba(9,9,11,.5)}
+  nav .left{display:flex;align-items:center}
+  @keyframes blink{50%{opacity:.25}}
+  .hud-prog{right:20px;top:50%;transform:translateY(-50%);width:2px;height:160px;background:var(--line)}
+  .hud-prog i{display:block;width:100%;height:0;background:var(--accent)}
+
+  /* cursor */
+  .cur,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:300;border-radius:50%;transform:translate(-50%,-50%)}
+  .cur{display:none}
+  .cur-ring{width:36px;height:36px;border:1px solid rgba(255,255,255,.35);transition:width .25s,height .25s,border-color .25s,background .25s}
+  .cur-ring.big{width:70px;height:70px;border-color:var(--accent);background:rgba(61,123,255,.08)}
+  @media (pointer:coarse){.cur,.cur-ring{display:none}}
+  a,button{-webkit-tap-highlight-color:transparent}
+
+  /* ---------- sections ---------- */
+  section{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0}
+  .label{color:var(--accent);margin-bottom:16px;display:block}
+  h2{font-size:clamp(48px,6.5vw,96px);margin-bottom:26px}
+  .panel{border-radius:22px;padding:34px}
+
+  /* hero */
+  #hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.85) 0%,rgba(9,9,11,.5) 35%,transparent 60%);pointer-events:none}
+  #hero .wrap{position:relative}
+  #hero .hero-text{max-width:600px}
+  #hero p,.panel p{text-shadow:0 1px 12px rgba(0,0,0,.8)}
+  .tag{display:flex;align-items:center;gap:10px;color:var(--muted);margin-bottom:20px}
+  .tag::before{flex:none}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  #hero h1{font-size:clamp(68px,10.5vw,160px);line-height:.88;letter-spacing:.01em}
+  #hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--text)}
+  #hero h1 .sur{color:var(--accent)}
+  #hero h1 .first{color:var(--text)}
+  #hero p{color:#b9b9c2;font-size:18px;margin:24px 0 34px;max-width:450px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .scroll-cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:12px}
+  .scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--accent),transparent);animation:drop 1.8s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* about */
+  #about .wrap{display:flex;justify-content:flex-end}
+  #about .panel{max-width:540px}
+  #about h2,#experience h2{font-size:clamp(44px,5vw,76px)}
+  #about p{color:#c4c4cc;font-size:17px;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+  .stat{border-radius:14px;padding:16px}
+  .stat .num{font-family:'Display';font-weight:800;font-size:46px;line-height:1}
+  .stat .num span{color:var(--accent)}
+  .stat .txt{color:var(--muted);margin-top:6px;font-size:11px}
+
+  /* skills */
+  #skills{align-items:flex-end;min-height:120vh}
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .skill{border-radius:18px;padding:22px}
+  .skill:hover{transform:translateY(-6px)}
+  .skill .n{color:var(--accent)}
+  .skill h3{font-size:28px;margin:30px 0 6px}
+  .skill p{color:var(--muted);font-size:13px}
+
+  /* solid sections */
+  .solid{background:linear-gradient(180deg,rgba(9,9,11,0) 0,rgba(9,9,11,.94) 140px,rgba(9,9,11,.94) calc(100% - 140px),rgba(9,9,11,0) 100%);display:block;padding:200px 0}
+  .work-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+  .work{position:relative;border-radius:18px;overflow:hidden;min-height:360px;border:1px solid var(--line);display:block}
+  .work .thumb{position:absolute;inset:0;transition:transform .6s}
+  .work:hover .thumb{transform:scale(1.06)}
+  .work .info{position:absolute;left:0;right:0;bottom:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  .work .info small{color:rgba(255,255,255,.78)}
+  .work .info h3{font-size:36px;margin-top:6px}
+  .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);display:grid;place-items:center;transition:background-color .3s,transform .3s}
+  .work:hover .play{background:var(--accent)}
+  .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .sub-head{display:flex;justify-content:space-between;align-items:end;margin:80px 0 22px;gap:16px;flex-wrap:wrap}
+  .sub-head h3{font-size:48px}
+  .tools-head{color:var(--muted);margin:34px 0 12px;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tool{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 14px}
+  .tool .ico{flex:none;width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center}
+  .tool .ico img{width:100%;height:100%;object-fit:contain;display:block}
+  .tool .ico-dark{background:#0d0d10;border:1px solid var(--line)}
+  .tool .ico-dark img{width:62%;height:62%}
+  .tool h4{font-size:15px;font-weight:600;line-height:1.2}
+  .tool small{color:var(--muted);font-size:11px}
+  .vid-grid{display:grid;gap:18px}
+  .vid-grid.three{grid-template-columns:repeat(3,1fr)}
+  .vid-grid.reels{grid-template-columns:repeat(4,1fr)}
+  .vid-grid .work.reel{min-height:0;aspect-ratio:9/16}
+  .work.reel .info h3{font-size:26px}
+  .lb.tall .frame{width:auto;height:min(86vh,calc((100vw - 48px)*16/9));aspect-ratio:9/16}
+  .vid-grid .work{min-height:300px}
+  .work.feature{min-height:0;aspect-ratio:16/9}
+  .vid-grid.three .work{min-height:0;aspect-ratio:16/9}
+  .work .thumb{background-size:cover!important;background-position:center!important}
+  .work.soon{cursor:default}
+  .work.soon .play{opacity:.35}
+  .work.soon:hover .play{background:rgba(255,255,255,.12)}
+  .work.soon .info h3{color:var(--muted)}
+  .soon-tag{color:var(--muted);font-size:12px;letter-spacing:.08em}
+  .sub-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .lb{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:.3s}
+  .lb{transition:opacity .3s,visibility 0s .3s}
+  .lb.open{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+  .lb .frame{width:min(1100px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+  .lb iframe{width:100%;height:100%;border:0}
+  .lb .x{position:absolute;top:calc(18px + env(safe-area-inset-top));right:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,20,24,.8);color:#fff;cursor:pointer;display:grid;place-items:center}
+  .lb .x svg{width:18px;height:18px}
+  .poster-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+  .poster{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:block;background:var(--card)}
+  .poster img{width:100%;height:auto;display:block}
+  .logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .logo-card,.client{position:relative;background:#000;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;transition:transform .3s}
+  .logo-card:hover,.client:hover{transform:translateY(-4px)}
+  .logo-card img,.client img{width:100%;height:100%;object-fit:contain;display:block}
+  .featured{display:inline-flex;flex-direction:column;max-width:100%;border:1px solid var(--accent);border-radius:18px;padding:20px 28px;margin-bottom:28px;background:rgba(61,123,255,.06)}
+  .featured small{color:var(--accent)}
+  .featured span{font-family:'Display';font-weight:800;font-size:clamp(28px,7vw,40px);line-height:1.1}
+  .featured em{font-style:normal;color:var(--accent)}
+  .client-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .client{aspect-ratio:1.2;padding:18px}
+
+  /* experience */
+  #experience .panel{max-width:600px}
+  .timeline{position:relative;padding-left:34px;margin-top:10px}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line))}
+  .job{position:relative;padding-bottom:30px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .job.now::before{background:var(--accent)}
+  .tl-head{padding-left:34px;margin:4px 0 18px;color:var(--muted)}
+  .years{position:relative;height:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .years span{position:absolute;top:0;font-size:11px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px}
+  .legend i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .clip-row{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.05);margin:8px 0 4px}
+  .clip-row i{position:absolute;top:0;bottom:0;border-radius:4px}
+  i.v{background:linear-gradient(90deg,#3d7bff,#2a56c9)} i.t{background:linear-gradient(90deg,#8a5cff,#5a37b8)} i.m{background:linear-gradient(90deg,#3d7bff,#8a5cff)}
+  .job .when{color:var(--muted)}
+  .job h3{font-size:32px;margin:4px 0}
+  .job h3 em{font-style:normal;color:var(--muted);font-family:'Grotesk';font-size:14px;letter-spacing:0;margin-left:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .chip{font-size:12px;padding:5px 13px;border-radius:30px;border:1px solid var(--line);color:#c4c4cc}
+
+  /* contact */
+  #contact{text-align:left;align-items:center}
+  #contact::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.88) 0%,rgba(9,9,11,.55) 38%,transparent 62%);pointer-events:none}
+  #contact .wrap{position:relative}
+  #contact .wrap>*{max-width:560px}
+  #contact .socials{justify-content:flex-start}
+  #contact h2{font-size:clamp(70px,11vw,150px)}
+  #contact p{color:#b9b9c2;font-size:18px;margin-bottom:30px}
+  .socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--text);color:#000;padding:10px 20px;border-radius:30px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:150;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 40px;color:#b9b9c2;background:rgba(9,9,11,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .js .reveal{opacity:0;transform:translateY(40px)}
+  .js:not(.gs) .reveal{transition:1s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  /* accessibility + browser surfaces */
+  :focus{outline:none}
+  :focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .btn:focus-visible,.throttle:focus-visible,.menu-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .skip{position:fixed;left:16px;top:-80px;z-index:400;background:#fff;color:#000;padding:10px 18px;border-radius:30px;font-weight:600;font-size:14px;transition:top .2s}
+  .skip:focus{top:calc(16px + env(safe-area-inset-top))}
+  main{overflow-x:clip}
+  .thr-hint{position:fixed;z-index:56;left:72px;bottom:calc(30px + env(safe-area-inset-bottom));color:var(--muted);pointer-events:none;transition:opacity .4s;display:none}
+  @media (pointer:coarse) and (max-width:1000px){.thr-hint{display:block}}
+  body.dense .thr-hint,body.end .thr-hint,.thr-hint.gone{opacity:0}
+  html{scrollbar-color:#2a2a33 var(--bg)}
+
+  @media (max-width:1000px){
+    #contact{text-align:center;align-items:flex-start;padding-top:16vh}
+    #contact::before{background:linear-gradient(180deg,rgba(9,9,11,.8) 0%,rgba(9,9,11,.5) 55%,transparent 70%)}
+    #contact .wrap>*{max-width:none}
+    #contact .socials{justify-content:center}
+    .links,.hud-prog{display:none}
+    .menu-btn{display:grid}
+    .throttle{left:14px;right:auto;bottom:calc(14px + env(safe-area-inset-bottom));width:50px;height:50px}
+    .scroll-cue{display:none}
+    .hud-sec{display:none}
+    .hud-speed{background:rgba(9,9,11,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+    .hud-speed .tc{font-size:10px;margin-bottom:0}
+    nav .wrap{padding:0 20px}
+    .hud-sec{left:20px;bottom:18px}.hud-speed{right:14px;bottom:14px;padding:6px 10px!important}.hud-speed .v{font-size:22px}.hud-speed .mono:last-child{font-size:9px}
+    section{padding:100px 0}
+    #hero{align-items:flex-start;padding-top:120px}
+    #hero p{font-size:16px}
+    #hero::before{background:linear-gradient(180deg,rgba(9,9,11,.85) 0%,rgba(9,9,11,.5) 45%,transparent 65%)}
+    #about,#experience{align-items:flex-end}
+    .skills{grid-template-columns:1fr 1fr}
+    .work-grid,.poster-grid{grid-template-columns:1fr 1fr}
+    .tools{grid-template-columns:repeat(2,1fr)}
+    .vid-grid.three{grid-template-columns:1fr 1fr}
+    .work.feature{min-height:0}
+    .work-grid .work:first-child{grid-column:span 2}
+    .logo-grid{grid-template-columns:1fr 1fr}
+    .client-grid{grid-template-columns:repeat(3,1fr)}
+    .panel{padding:24px;background-color:rgba(12,12,16,.7)}
+  }
+  @media (max-width:560px){
+    .status{display:none}
+    .hud-sec{display:none}
+    .years span:last-child{display:none}
+    nav .btn-red{padding:11px 18px}
+    .tl-head,.timeline{padding-left:28px}
+    .job h3{font-size:28px}
+    section{padding-bottom:110px}
+    .wrap{padding:0 18px}
+    .stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat .num{font-size:36px}
+    .skills,.work-grid,.poster-grid,.vid-grid.three{grid-template-columns:1fr}
+    .vid-grid.reels{grid-template-columns:repeat(2,1fr);gap:12px}
+    .work.reel .play{width:44px;height:44px}
+    .work.reel .info small{font-size:10px}
+    .work.reel .info{padding:14px}
+    .work.reel .info h3{font-size:18px}
+    .work.reel .info{padding:10px}
+    .vid-grid .work{min-height:220px}
+    .work.feature{min-height:0}
+    .sub-head h3{font-size:38px}
+    .work-grid .work:first-child{grid-column:auto}
+    .work{min-height:260px}
+    .solid{padding:150px 0}
+    /* phone polish */
+    .stat .txt,.tl-head .years span,.legend span,.work.reel .info small{font-size:11px}
+    #contact .mono a{display:inline-block;padding:12px 4px}
+    .btn-ghost{background-color:rgba(9,9,11,.45)}
+    .panel,.skill,.tool,.stat,.work,.poster,.logo-card{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+    #skills .label,#skills h2,.tools-head{text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
+    #skills h2,#skills .label{position:relative}
+    #skills>.wrap{position:relative}
+    #skills>.wrap::before{content:"";position:absolute;left:0;right:0;top:-40px;height:220px;background:linear-gradient(180deg,rgba(9,9,11,.9),rgba(9,9,11,.55) 60%,transparent);pointer-events:none;z-index:-1}
+    .tools-head{display:inline-block;padding:6px 10px;border-radius:8px;background:rgba(9,9,11,.75)}
+    .tool{padding:10px 12px}
+    .tool h4{font-size:14px}
+    .job h3 em{display:block;margin:4px 0 0}
+    #loader .bot span:last-child{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.panel::after,.skill::after,.tool::after,.stat::after,.work::after,.poster::after,.logo-card::after{animation:none!important}.btn-ghost{transition:none}html{scroll-behavior:auto}.js .reveal{transition:none;opacity:1;transform:none}.rec,.scroll-cue i{animation:none}.skill,.btn,.work .thumb,.poster img{transition:none}}
+</style>
+</head>
+<body class="loading">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- LOADER -->
+<div id="loader" role="status" aria-label="Loading portfolio">
+  <div class="top mono"><span>Jatin Singh · Portfolio</span><span>New Delhi, IN</span></div>
+  <div class="ign" aria-hidden="true">
+    <svg class="ign-svg" viewBox="-230 -230 460 460">
+      <defs>
+        <pattern id="hexp" width="24" height="41.6" patternUnits="userSpaceOnUse"><path d="M12 0l12 6.93v13.86L12 27.72 0 20.79V6.93zM12 27.72v13.86" fill="none" stroke="#3d7bff" stroke-opacity=".13" stroke-width="1"/></pattern>
+        <radialGradient id="hexfade"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="hexm"><circle r="228" fill="url(#hexfade)"/></mask>
+        <linearGradient id="arcg" x1="-1" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d7bff"/><stop offset=".72" stop-color="#7aa6ff"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+        <filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect x="-230" y="-230" width="460" height="460" fill="url(#hexp)" mask="url(#hexm)" class="ign-hex"/>
+      <g class="ign-r1"><circle r="214" fill="none" stroke="#3d7bff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="1 7"/></g>
+      <g class="ign-r2"><circle r="200" fill="none" stroke="#3d7bff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="120 24 8 24 40 24"/></g>
+      <g id="ign-ticks"></g>
+      <path id="ign-arc" d="" fill="none" stroke="url(#arcg)" stroke-width="7" stroke-linecap="round" filter="url(#glw)"/>
+      <g class="ign-r3"><circle r="112" fill="none" stroke="#ff7a1a" stroke-opacity=".55" stroke-width="2" stroke-dasharray="26 10"/></g>
+      <g class="ign-r4"><circle r="98" fill="none" stroke="#3d7bff" stroke-opacity=".4" stroke-width="1" stroke-dasharray="3 5"/></g>
+      <g id="ign-needle"><path d="M-3 8 L0 -158 L3 8 Z" fill="#ff7a1a" filter="url(#glw)"/><circle r="11" fill="#060607" stroke="#ff7a1a" stroke-width="2"/></g>
+      <text id="ign-kmh" class="ign-big" y="62" text-anchor="middle">000</text>
+      <text class="ign-unit" y="84" text-anchor="middle">KM/H · REC</text>
+      <text id="ign-tc" class="ign-tc" y="-44" text-anchor="middle">00:00:00:00</text>
+    </svg>
+    <div class="ign-track">
+      <div class="ign-fill">
+        <div class="ign-lane"><b>V1</b><i style="left:4%;width:22%"></i><i style="left:30%;width:16%"></i><i style="left:50%;width:28%"></i><i style="left:82%;width:16%"></i></div>
+        <div class="ign-lane a"><b>A1</b><i style="left:2%;width:40%"></i><i style="left:46%;width:52%"></i></div>
+        <div class="ign-lane fx"><b>FX</b><i style="left:18%;width:10%"></i><i style="left:58%;width:12%"></i><i style="left:86%;width:8%"></i></div>
+      </div>
+      <span class="ign-head"></span>
+    </div>
+    <div class="mono ign-msg" id="load-msg">Importing footage</div>
+  </div>
+  <div class="bot mono"><span>[ Sequence 01 · 25 fps ]</span><span>Yamaha R7 · Icon Blue</span></div>
+</div>
+
+<canvas id="stage"></canvas>
+<div class="vignette"></div>
+
+<div class="cur"></div><div class="cur-ring"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- HUD -->
+<nav>
+  <div class="wrap">
+    <div class="left"><a href="#hero" class="logo">JATIN<span>.</span></a></div>
+    <div class="links mono">
+      <a href="#about">About</a><a href="#skills">Toolkit</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </div>
+    <div class="right"><a href="#contact" class="btn btn-red">Let's Talk</a><button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></div>
+  </div>
+</nav>
+<div class="mnav" id="mnav"><a href="#about">About</a><a href="#skills">Toolkit</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<div class="hud hud-sec mono">[ SEQ <b id="hud-n">01</b> / 06 ] <span id="hud-name">Start</span></div>
+<div class="hud hud-speed"><div class="tc mono"><span class="rec"></span><span id="tc">00:00:12:00</span></div><div class="v"><span id="kmh">0</span></div><div class="mono">KM/H <span class="g" id="gear">N</span></div></div>
+<div class="hud hud-prog"><i id="prog"></i></div>
+<span class="thr-hint mono" id="thr-hint">Hold</span>
+<button class="throttle" id="throttle" aria-label="Hold to throttle (Space or Enter on keyboard)" title="Hold to throttle"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 17.5A9 9 0 1 1 19.8 17.5"/><path d="M12 13.5l4.2-4.6"/><circle cx="12" cy="13.5" r="1.4" fill="currentColor"/><path d="M6.3 12.2h1.2M8 8l.9.9M12 6.1v1.2M16.9 12.2h1.2" stroke-width="1.6"/></svg></button>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="hero" data-name="Start">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="tag mono">Video Editor · New Delhi</div>
+        <h1 class="name">Jatin<br><span class="sur">Singh</span></h1>
+        <p>I edit the way I ride: throttle open, eyes on the story. YouTube long-form, reels, podcasts, event films and AI ads, cut to grab you in the first frame and keep you till the last.</p>
+        <div class="cta">
+          <a href="#work" class="btn btn-red">View My Work</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue mono">Scroll to ride · Hold to throttle<i></i></div>
+  </section>
+
+  <!-- 02 ABOUT -->
+  <section id="about" data-name="About">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h2 data-split>Editor by craft.<br><span class="accent">Rider</span> by soul.</h2>
+        <p>I'm Jatin Singh, a New Delhi video editor who treats every timeline like an open road: find the rhythm, take the turns hard, and never lose the story.</p>
+        <p>4+ years in, 35+ clients later: YouTube long-form, reels, podcasts, event films and AI ad videos for brands, agencies and creators. Hooks that land in the first second, cuts that feel like a throttle twist. Off the timeline, I'm on the road.</p>
+        <div class="stats">
+          <div class="stat"><div class="num">4<span>+</span></div><div class="txt mono">Years editing</div></div>
+          <div class="stat"><div class="num">35<span>+</span></div><div class="txt mono">Clients</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SKILLS -->
+  <section id="skills" data-name="Toolkit">
+    <div class="wrap">
+      <h2 data-split>What I Do</h2>
+      <div class="skills">
+        <div class="skill reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><h3>YouTube Editing</h3><p>Long-form edits with tight pacing and a clear story, cut so viewers stay till the end.</p></div>
+        <div class="skill reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><h3>Reels &amp; Shorts</h3><p>Vertical edits that hook in the first second, with punchy captions, beat-synced cuts and sound design.</p></div>
+        <div class="skill reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><h3>Podcast Editing</h3><p>Multi-cam podcast edits with clean audio, plus short clips ready to post on every platform.</p></div>
+        <div class="skill reveal"><span class="n mono">Higgsfield · Claude · ChatGPT</span><h3>AI Video Ads</h3><p>Ad films and consistent AI characters, from script to final cut, made with the latest AI video tools.</p></div>
+      </div>
+      <div class="tools-head mono reveal">Software I cut with</div>
+      <div class="tools">
+        <div class="tool reveal"><span class="ico"><img src="img/icons/premiere-pro.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Premiere Pro</h4><small class="mono">Edit</small></div></div>
+        <div class="tool reveal"><span class="ico"><img src="img/icons/after-effects.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>After Effects</h4><small class="mono">Motion</small></div></div>
+        <div class="tool reveal"><span class="ico"><img src="img/icons/photoshop.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Photoshop</h4><small class="mono">Design</small></div></div>
+        <div class="tool reveal"><span class="ico"><img src="img/icons/higgsfield.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Higgsfield</h4><small class="mono">AI video</small></div></div>
+        <div class="tool reveal"><span class="ico"><img src="img/icons/claude.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Claude</h4><small class="mono">Scripts</small></div></div>
+        <div class="tool reveal"><span class="ico" class="ico-dark"><img src="img/icons/chatgpt.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>ChatGPT</h4><small class="mono">Scripts</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 WORK -->
+  <section id="work" class="solid" data-name="Work">
+    <div class="wrap">
+      <h2 data-split>Selected Work</h2>
+      <div class="sub-head reveal"><h3>AI Ads</h3><a href="https://www.youtube.com/playlist?list=PLWZcO-B0X4YE" target="_blank" rel="noopener" class="btn btn-ghost">Full playlist →</a></div>
+      <div class="vid-grid reels">
+        <a class="work vid reel reveal" data-yt="_7Zm1iV3RSA" href="https://youtube.com/shorts/_7Zm1iV3RSA" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#c8ff3d44,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 01</small><h3>AI Ad 01</h3></div></a>
+        <a class="work vid reel reveal" data-yt="DX3t32YzZR4" href="https://youtube.com/shorts/DX3t32YzZR4" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#3d7bff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 02</small><h3>AI Ad 02</h3></div></a>
+        <a class="work vid reel reveal" data-yt="d4TrhoXXi0M" href="https://youtube.com/shorts/d4TrhoXXi0M" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#8a5cff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 03</small><h3>AI Ad 03</h3></div></a>
+        <a class="work vid reel reveal" data-yt="02AxEMKbBrw" href="https://youtube.com/shorts/02AxEMKbBrw" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#ff7a1a55,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 04</small><h3>AI Ad 04</h3></div></a>
+      </div>
+
+      <div class="sub-head reveal"><h3>Event</h3></div>
+      <a class="work vid feature reveal" data-yt="B9jqNlmQO5c" href="https://youtu.be/B9jqNlmQO5c" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#3d7bff 0%,#0a1a4a 60%,#09090b 100%)"></div><div class="play"></div><div class="info"><small class="mono">Featured · Indian School of Business</small><h3>ISB Stepathon Event</h3></div></a>
+
+      <div class="sub-head reveal"><h3>Showreels</h3><a href="https://www.youtube.com/playlist?list=PLUFkVIlHnieDiVQs02kydCdGLKSlXqUxK" target="_blank" rel="noopener" class="btn btn-ghost">Full playlist →</a></div>
+      <div class="vid-grid three">
+        <a class="work vid reveal" data-yt="Y5BtFMw2mds" href="https://youtu.be/Y5BtFMw2mds" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(160deg,#3d7bff,#09090b)"></div><div class="play"></div><div class="info"><small class="mono">Showreel · 01</small><h3>Mohit Modanwal Showreel</h3></div></a>
+        <a class="work vid reveal" data-yt="ApzWXn9U39I" href="https://youtu.be/ApzWXn9U39I" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(200deg,#8a5cff,#09090b)"></div><div class="play"></div><div class="info"><small class="mono">Showreel · 02</small><h3>Madhur Sharma Showreel</h3></div></a>
+        <a class="work vid reveal" data-yt="odQB4rjtPzg" href="https://youtu.be/odQB4rjtPzg" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(140deg,#2bd46b,#09090b)"></div><div class="play"></div><div class="info"><small class="mono">Showreel · 03</small><h3>Anchor Showreel</h3></div></a>
+      </div>
+
+      <div class="sub-head reveal"><h3>Reels</h3></div>
+      <div class="vid-grid reels">
+        <a class="work vid reel reveal" data-yt="dsh1T6JuaFA" href="https://youtube.com/shorts/dsh1T6JuaFA" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#3d7bff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 01</small><h3>Reel 01</h3></div></a>
+        <a class="work vid reel reveal" data-yt="s-Yj4gd66KY" href="https://youtube.com/shorts/s-Yj4gd66KY" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#ff4fa366,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 02</small><h3>Reel 02</h3></div></a>
+        <a class="work vid reel reveal" data-yt="ryEVvh67tjM" href="https://youtube.com/shorts/ryEVvh67tjM" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#8a5cff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 03</small><h3>Reel 03</h3></div></a>
+        <a class="work vid reel reveal" data-yt="JG68v6Dq7as" href="https://youtube.com/shorts/JG68v6Dq7as" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#2bd46b55,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 04</small><h3>Reel 04</h3></div></a>
+      </div>
+
+      <div class="sub-head reveal"><h3>Posters</h3><a href="https://www.behance.net/_jatinsingh" target="_blank" rel="noopener" class="btn btn-ghost">More on Behance →</a></div>
+      <div class="poster-grid">
+        <div class="poster reveal"><img loading="lazy" src="https://creativejatinsingh.odoo.com/web/image/761-9eccbf97/msi%204k%20monitor%20poster.webp" alt="MSI 4K monitor poster"></div>
+        <div class="poster reveal"><img loading="lazy" src="https://creativejatinsingh.odoo.com/web/image/484-9fca88eb/30%20mar%20skyhigh%20flyer%202.webp" alt="Sky High flyer"></div>
+        <div class="poster reveal"><img loading="lazy" src="https://creativejatinsingh.odoo.com/web/image/760-e709e544/21%20feb%20flyer%20shawa.webp" alt="Shawa flyer"></div>
+      </div>
+
+      <div class="sub-head reveal"><h3>Logos</h3></div>
+      <div class="logo-grid">
+        <div class="logo-card reveal"><img loading="lazy" src="https://creativejatinsingh.odoo.com/web/image/727-06c1c453/se%20logo.webp" alt="SE logo"></div>
+        <div class="logo-card reveal"><img loading="lazy" src="https://creativejatinsingh.odoo.com/web/image/713-12bfec15/ptt%20final%20logo%202.webp" alt="PTT logo"></div>
+        <div class="logo-card reveal"><img loading="lazy" src="https://creativejatinsingh.odoo.com/web/image/893-d56d7b02/UC%20final%20logo%20wo%20tagline.webp" alt="UC logo"></div>
+        <div class="logo-card reveal"><img loading="lazy" src="https://creativejatinsingh.odoo.com/web/image/904-cbdc1299/SFX%20by%20Sunny%20Chawla%20logo.webp" alt="SFX by Sunny Chawla logo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 EXPERIENCE -->
+  <section id="experience" data-name="Experience">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h2 data-split>The Route So Far</h2>
+        <div class="tl-head mono"><div class="years"><span style="left:11.1%">2023</span><span style="left:33.3%">2024</span><span style="left:55.6%">2025</span><span style="left:77.8%">2026</span><span style="right:0">Now</span></div>
+          <div class="legend"><span><i class="v"></i>Video</span><span><i class="m"></i>Video + Design</span><span><i class="t"></i>Design</span></div></div>
+        <div class="timeline">
+          <div class="job now"><div class="when mono">Jun 2026 — Present</div><h3>Openhouse <em>Video Editor and Designer</em></h3><div class="clip-row"><i class="v" style="left:87.0%;width:13.0%"></i></div><div class="chips"><span class="chip">YouTube</span><span class="chip">Instagram</span><span class="chip">AI Ad Videos</span></div></div>
+          <div class="job"><div class="when mono">Oct 2024 — Mar 2026</div><h3>Happy Hour <em>Video Editor</em></h3><div class="clip-row"><i class="v" style="left:50.0%;width:33.3%"></i></div><div class="chips"><span class="chip">YouTube Videos</span><span class="chip">Reels</span><span class="chip">Showreels</span><span class="chip">Podcast</span></div></div>
+          <div class="job"><div class="when mono">Aug 2023 — Jul 2024</div><h3>Socledtz <em>Graphic Designer / Video Editor</em></h3><div class="clip-row"><i class="m" style="left:24.1%;width:22.2%"></i></div><div class="chips"><span class="chip">Event Reels</span><span class="chip">Showreels</span><span class="chip">Posters</span><span class="chip">Logo Design</span><span class="chip">Flyers</span></div></div>
+          <div class="job"><div class="when mono">Mar 2023 — Jul 2023</div><h3>Keev Marketing <em>Graphic Designer</em></h3><div class="clip-row"><i class="t" style="left:14.8%;width:9.3%"></i></div><div class="chips"><span class="chip">Social Media Posts</span><span class="chip">Posters</span></div></div>
+          <div class="job"><div class="when mono">Jul 2022 — Feb 2023</div><h3>Freelance <em>Graphic Designer</em></h3><div class="clip-row"><i class="t" style="left:0.0%;width:14.8%"></i></div><div class="chips"><span class="chip">Banners</span><span class="chip">Social Media Posts</span><span class="chip">Posters</span><span class="chip">Logos</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 CONTACT  (WhatsApp: when you have a number, swap the button for <a class="btn btn-ghost" href="https://wa.me/91NUMBER">) -->
+  <section id="contact" data-name="Contact">
+    <div class="wrap reveal">
+      <h2 data-split>Let's <span class="accent">Ride</span></h2>
+      <p>Got footage and a story to tell? Send it over and let's cut something people actually watch.</p>
+      <a class="btn btn-red copy-email" href="mailto:creativejatinsingh@gmail.com" data-email="creativejatinsingh@gmail.com">creativejatinsingh@gmail.com</a>
+      <div class="mono mail-hint" style="color:var(--muted);margin-top:12px"><span class="hint-copy">Click to copy · or </span><a href="mailto:creativejatinsingh@gmail.com" style="color:var(--text)">send a mail</a></div>
+      <div class="socials">
+        <a class="btn btn-ghost" href="https://www.behance.net/_jatinsingh" target="_blank" rel="noopener">Behance</a>
+        <a class="btn btn-ghost" href="https://creativejatinsingh.odoo.com/website/social/youtube" target="_blank">YouTube</a>
+        <button type="button" class="btn btn-ghost wa-soon">WhatsApp</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true"><button class="x" aria-label="Close video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="frame"></div></div>
+
+<footer>
+  <div class="wrap mono">
+    <span>© 2026 Jatin Singh</span>
+    <span>Edited in New Delhi · Fuelled by the open road</span>
+  </div>
+</footer>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="lib/meshopt_decoder.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/SplitText.min.js"></script>
+<script>
+/* =========================================================
+   UI: reveal, scramble, cursor, email copy, HUD
+   ========================================================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
+window.__scrollV = 0;   // scroll velocity (px/s) for the bike, filled by ScrollTrigger
+
+if (HAS_GSAP) {
+  document.documentElement.classList.add('gs');
+  gsap.registerPlugin(ScrollTrigger, ...(window.SplitText ? [SplitText] : []));
+  ScrollTrigger.clearScrollMemory('manual');   // ScrollTrigger must not restore an old scroll position on reload
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => { window.__scrollV = self.getVelocity(); } });
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const EASE = 'expo.out';
+    // headings: each line rises out of a mask (the editor's "cut in"), words staggered
+    $$('[data-split]').forEach(h => {
+      if (!window.SplitText) return;
+      SplitText.create(h, { type: 'lines,words', mask: 'lines', aria: 'auto', autoSplit: true,
+        onSplit: self => gsap.from(self.words, { yPercent: 115, rotate: 4, duration: 1.1, ease: EASE, stagger: .05,
+          scrollTrigger: { trigger: h, start: 'top 85%', once: true } }) });
+    });
+    // panels, cards and tiles: batch reveal (blur + rise), clips wipe open
+    gsap.set('.reveal', { autoAlpha: 0, y: 40 });
+    const show = els => gsap.to(els, { autoAlpha: 1, y: 0, duration: 1, ease: EASE, stagger: .08, overwrite: true });
+    // reveal: IntersectionObserver (no layout reads while scrolling) + one sweep when scrolling stops, for content jumped past
+    let pending = new Set($$('.reveal'));
+    const reveal = els => { els = els.filter(e => pending.has(e)); if (!els.length) return; els.forEach(e => pending.delete(e)); show(els); };
+    const rio = new IntersectionObserver(es => reveal(es.filter(e => e.isIntersecting).map(e => e.target)), { rootMargin: '0px 0px -12% 0px' });
+    pending.forEach(e => rio.observe(e));
+    let sweepT; const sweep = () => { if (!pending.size) return; const lim = innerHeight * .88; reveal([...pending].filter(e => e.getBoundingClientRect().top < lim)); };
+    addEventListener('scroll', () => { clearTimeout(sweepT); sweepT = setTimeout(sweep, 160); }, { passive: true }); addEventListener('loader:done', sweep);
+    // video cards: the play button and title arrive after the card, like a clip snapping onto the track
+    gsap.utils.toArray('.vid').forEach(v => gsap.from(v.querySelectorAll('.play, .info'), { autoAlpha: 0, y: 14, scale: .92, duration: .7, ease: 'back.out(2)', stagger: .08,
+      scrollTrigger: { trigger: v, start: 'top 85%', once: true } }));
+    // experience: each job's clip grows onto the track like a clip being laid on the timeline
+    gsap.utils.toArray('.clip-row i').forEach(c => gsap.from(c, { scaleX: 0, transformOrigin: 'left center', duration: 1.2, ease: EASE,
+      scrollTrigger: { trigger: c, start: 'top 90%', once: true } }));
+    gsap.utils.toArray('.job').forEach(j => gsap.from(j, { x: -24, autoAlpha: 0, duration: .9, ease: EASE, scrollTrigger: { trigger: j, start: 'top 90%', once: true } }));
+    // stats count up
+    $$('.stat .num').forEach(n => { const node = n.firstChild, to = parseInt(node.textContent, 10), o = { v: 0 };
+      gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 90%', once: true }, onUpdate: () => node.textContent = Math.round(o.v) }); });
+    // scroll progress rail
+    gsap.to('#prog', { height: '100%', ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+    // hero: plays once the loader lifts
+    const heroIn = () => {
+      if (window.__heroPlayed) return; window.__heroPlayed = true;   // never stack two intros (a second from() would freeze things at 0)
+      const tl = gsap.timeline({ defaults: { ease: EASE } });
+      tl.fromTo('#hero .tag', { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: .8 });
+      if (window.SplitText) {
+        const sp = SplitText.create('#hero h1', { type: 'lines,chars', mask: 'lines', aria: 'auto' });
+        tl.from(sp.chars, { yPercent: 120, duration: 1.2, stagger: .035 }, '-=.5');
+        const pp = SplitText.create('#hero p', { type: 'lines', mask: 'lines', aria: 'auto' });
+        tl.from(pp.lines, { yPercent: 100, duration: 1, stagger: .08 }, '-=.8');
+      } else tl.fromTo('#hero h1, #hero p', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1, stagger: .1 });
+      tl.fromTo('#hero .cta .btn', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .8, stagger: .1 }, '-=.6')
+        .fromTo('.scroll-cue', { autoAlpha: 0 }, { autoAlpha: 1, duration: .8 }, '-=.4');
+    };
+    if (document.body.classList.contains('loading')) addEventListener('loader:done', heroIn, { once: true }); else heroIn();
+  });
+  mm.add('(prefers-reduced-motion: reduce)', () => { gsap.set('.reveal, #hero .hero-text>*, #hero .cta .btn', { autoAlpha: 1, y: 0 }); });
+  addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+} else {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  $$('.reveal').forEach(el => io.observe(el));
+}
+
+// cursor
+const cur = $('.cur'), ring = $('.cur-ring'); let cx = innerWidth / 2, cy = innerHeight / 2, rx = cx, ry = cy;
+addEventListener('pointermove', e => { cx = e.clientX; cy = e.clientY; cur.style.left = cx + 'px'; cur.style.top = cy + 'px'; });
+(function rl() { rx += (cx - rx) * .35; ry += (cy - ry) * .35; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(rl); })();
+$$('a,.btn,.skill,.poster,.logo-card,.client').forEach(el => {
+  el.addEventListener('pointerenter', () => ring.classList.add('big'));
+  el.addEventListener('pointerleave', () => ring.classList.remove('big'));
+});
+
+
+/* video cards: YouTube thumbnail + play in a lightbox (the gradient stays as fallback) */
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); };
+{ const lb = $('#lb'), fr = lb.querySelector('.frame'), xb = lb.querySelector('.x'); let back = null;
+  const close = () => { if (!lb.classList.contains('open')) return; lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); fr.innerHTML = '';
+    document.body.style.overflow = ''; $('#main').inert = false; const bk = back; setTimeout(() => bk && bk.focus(), 0); };
+  const open = (id, title, tall, from) => { back = from;
+    fr.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${(title || 'Video').replace(/"/g, '')}"></iframe>`;
+    lb.classList.toggle('tall', !!tall); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden'; $('#main').inert = true; requestAnimationFrame(() => xb.focus()); };
+  $$('.vid').forEach(card => {
+    const id = card.dataset.yt;
+    if (!id) { card.addEventListener('click', e => e.preventDefault()); return; }
+    card.classList.remove('soon');
+    const th = card.querySelector('.thumb'), base = th.style.backgroundImage, setImg = u => th.style.backgroundImage = `linear-gradient(transparent 40%,rgba(0,0,0,.35)),url(${u}),` + base;
+    if (card.classList.contains('reel')) {   // shorts have a true 9:16 thumbnail; use it so the whole frame shows
+      const im = new Image(); im.onload = () => setImg(im.naturalHeight > im.naturalWidth ? im.src : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+      im.onerror = () => setImg(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`); im.src = `https://i.ytimg.com/vi/${id}/oardefault.jpg`;
+    } else { const im = new Image(); im.onload = () => setImg(im.naturalWidth > 200 ? im.src : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);   // maxres is sharp 16:9; YouTube returns a 120px stub when it doesn't exist
+      im.onerror = () => setImg(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`); im.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`; }
+    card.addEventListener('click', e => { e.preventDefault(); open(id, card.querySelector('h3').textContent, card.classList.contains('reel'), card); });
+  });
+  $$('.play-reel').forEach(b => b.addEventListener('click', () => open(b.dataset.yt, b.dataset.title, false, b)));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.x')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Tab' && lb.classList.contains('open')) { e.preventDefault(); xb.focus(); } });
+}
+// fade the HUD when the footer is on screen so they never overlap
+new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('end', e.isIntersecting))).observe($('footer'));
+{ const nv = $('nav'), f = () => nv.classList.toggle('solid', scrollY > 30); addEventListener('scroll', f, { passive: true }); f(); }
+
+// mobile menu
+{ const b = $('#menu-btn'), m = $('#mnav');
+  const set = o => { b.classList.toggle('open', o); m.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); $('#main').inert = o; };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus(); } });
+  b.addEventListener('click', () => set(!m.classList.contains('open')));
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false))); }
+
+// glass: track the pointer inside buttons/boxes so the highlight follows it
+$$('.btn-ghost,.panel,.skill,.tool,.stat').forEach(el => el.addEventListener('pointermove', e => {
+  const r = el.getBoundingClientRect(); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+}, { passive: true }));
+
+// email: on touch the button just opens the mail app; on desktop it copies (and says so only if it worked)
+{ const touch = matchMedia('(pointer:coarse)').matches;
+  if (touch) $$('.hint-copy').forEach(h => h.textContent = 'Tap to email · or ');
+  $$('.copy-email').forEach(b => b.addEventListener('click', e => {
+    if (touch || !navigator.clipboard) return;   // let the mailto: link work
+    e.preventDefault();
+    navigator.clipboard.writeText(b.dataset.email).then(() => toast('Email copied'), () => { location.href = b.href; });
+  }));
+  $$('.wa-soon').forEach(b => b.addEventListener('click', () => toast('WhatsApp coming soon. Email works now')));
+}
+
+/* =========================================================
+   3D: Yamaha R7, scroll-driven camera
+   ========================================================= */
+const sections = $$('main section');
+const KEYS = [ // camera position, look-at target, horizontal frame shift (+ = bike to right)
+  { p: [ 2.6, 0.95, -2.7], t: [0, 0.55, 0], s:  0.22, m: [ 3.0, 1.2, -5.4], mt: [0, 1.75, 0] }, // hero: front 3/4
+  { p: [ 4.1, 0.75,  0.2], t: [0, 0.55, 0], s: -0.28, m: [ 4.2, 1.1,  0.4] }, // about: side profile
+  { p: [ 1.7, 0.6, -3.4], t: [0, 1.05, -0.2], s: 0.0, m: [ 1.6, 0.8, -4.2] }, // toolkit: low nose close-up
+  { p: [-2.4, 2.7,  2.4], t: [0, 0.4,  0], s:  0.0, m: [-2.6, 3.0,  2.8] }, // work: top-rear (behind panel)
+  { p: [-2.1, 0.95, 2.8], t: [0, 0.55, 0], s:  0.24, m: [-2.2, 1.6,  3.8] }, // route: rear 3/4
+  { p: [ 2.3, 1.25, -3.3], t: [0, .62, 0], s:  0.22, m: [ 0.0, 2.93, -10.8], mt: [0, 2.69, 0] }  // contact  // contact: head-on, bike low in frame
+];
+const smooth = x => x * x * (3 - 2 * x);
+
+(function () {
+  const canvas = $('#stage');
+  const loader = $('#loader'), loadMsg = $('#load-msg');
+  // build the tachometer: 240deg sweep, 0-12 (x1000 rpm), redline from 10
+  const A0 = -120, A1 = 120, RT = 150, polar = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r];
+  { const g = $('#ign-ticks'); let h = '';
+    for (let i = 0; i <= 60; i++) { const deg = A0 + (A1 - A0) * i / 60, mj = i % 5 === 0, red = i >= 50, [x1, y1] = polar(deg, mj ? RT - 16 : RT - 8), [x2, y2] = polar(deg, RT);
+      h += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${mj ? 'mj' : ''} ${red ? 'red' : ''}"/>`;
+      if (mj) { const [tx, ty] = polar(deg, RT - 32); h += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" class="${red ? 'red' : ''}">${i / 5}</text>`; } }
+    g.innerHTML = h;
+    const [sx, sy] = polar(A0, 170), [ex, ey] = polar(A1, 170);
+    $('#ign-arc').setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)} A170 170 0 1 1 ${ex.toFixed(1)} ${ey.toFixed(1)}`); }
+  const arcEl = $('#ign-arc'), arcLen = arcEl.getTotalLength(), needle = $('#ign-needle'), kmhEl = $('#ign-kmh'), ignTc = $('#ign-tc');
+  arcEl.style.strokeDasharray = arcLen; arcEl.style.strokeDashoffset = arcLen;
+  const pad2 = n => String(n).padStart(2, '0');
+  let shown = 0, real = 0, ready = false;
+  let finished = false;
+  function finish() { if (finished) return; finished = true; loadMsg.textContent = 'Ignition'; window.__top && window.__top();
+    loader.classList.add('go');   // needle slams the redline, rings fly out, then the page
+    setTimeout(() => { loader.classList.add('done'); document.body.classList.remove('loading'); dispatchEvent(new Event('loader:done')); window.ScrollTrigger && ScrollTrigger.refresh(); }, RM ? 0 : 520); }
+  setTimeout(() => { real = 100; ready = true; }, 12000);   // never hold the page longer than 12 s; the 3D keeps loading behind
+  (function tickLoad() { // smooth % counter
+    shown += (real - shown) * .12;
+    if (real >= 100 && shown > 99.4) shown = 100;
+    { const pp = (finished ? 100 : shown) / 100, f = Math.round(pp * 8 * 25);
+      loader.style.setProperty('--p', pp.toFixed(4));
+      needle.setAttribute('transform', `rotate(${(A0 + (A1 - A0) * pp + (RM ? 0 : Math.sin(performance.now() / 70) * pp * 1.2)).toFixed(2)})`);
+      arcEl.style.strokeDashoffset = (arcLen * (1 - pp)).toFixed(1);
+      kmhEl.textContent = String(Math.round(pp * 299)).padStart(3, '0');
+      ignTc.textContent = `00:00:${pad2(Math.floor(f / 25))}:${pad2(f % 25)}`;
+      if (!finished) loadMsg.textContent = shown < 30 ? 'Importing footage' : shown < 60 ? 'Syncing audio' : shown < 90 ? 'Rendering timeline' : 'Warming up engine'; }
+    if (finished) return;
+    if (shown >= 100 && ready) { setTimeout(finish, 250); return; }
+    requestAnimationFrame(tickLoad);
+  })();
+
+  let renderer;
+  try { if (!window.THREE) throw 0; renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+  catch (e) { canvas.style.display = 'none'; real = 100; ready = true; return; }
+
+  const mobile = () => innerWidth < 1000;
+  let pr = Math.min(devicePixelRatio, innerWidth < 1000 ? 1.35 : 1.5); renderer.setPixelRatio(pr);
+  let slowFrames = 0;   // adaptive resolution: if frames run slow for a while, drop the render scale so scrolling stays smooth
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x09090b);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x09090b, 5, 13);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  // dark studio with a few softboxes: reflections for the paint and carbon (deep colour + crisp highlights)
+  const studioEnv = (() => {
+    const st = new THREE.Scene(); st.background = new THREE.Color(0x040406);
+    const box = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 1, 1).multiplyScalar(k), side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); st.add(m); };
+    box(5, 1.4, 0, 5, -.5, 6);    // overhead strip
+    box(.6, 4, -4, 1.5, 0, 4);    // left strip
+    box(.6, 4, 4, 1.5, 0, 4);     // right strip
+    box(3, .5, 0, 2, -5, 3);      // front kicker
+    box(3, .5, 0, 2.5, 5, 2.5);   // rear kicker
+    return pmrem.fromScene(st, 0).texture;
+  })();
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 60);
+
+  /* lights */
+  scene.add(new THREE.HemisphereLight(0x8899ff, 0x000814, 0.25));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2.2, 6, -1.6);
+  key.castShadow = true; key.shadow.mapSize.set(mobile() ? 1024 : 2048, mobile() ? 1024 : 2048);
+  Object.assign(key.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 1, far: 14 });
+  key.shadow.bias = -.0004; key.shadow.normalBias = .02; key.shadow.radius = 4; scene.add(key);
+  const rimR = new THREE.PointLight(0x3d7bff, 7, 9, 2); rimR.position.set(-2.5, 1.6, 2.2); scene.add(rimR);
+  const rimB = new THREE.PointLight(0x7fd6ff, 3, 9, 2); rimB.position.set(2.5, 1.2, 2.5); scene.add(rimB);
+
+  /* ground: dark floor + an editing timeline the bike rides on.
+     Time runs along -z (the bike's direction); tracks are lanes beside the bike. */
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x08080a, roughness: .42, metalness: 0, envMapIntensity: .12 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const PX = 120, LOOP = 24; // canvas px per world unit along time; length of one timeline loop
+  const flat = (w, l, tex, op = .8) => {
+    const t = new THREE.CanvasTexture(tex); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: op, depthWrite: false, toneMapped: false }));
+    m.rotation.x = -Math.PI / 2; return m;
+  };
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  // one clip texture: canvas x = across the lane, canvas y = along time
+  function clipCanvas(len, kind, name) {
+    const W = 96, H = Math.max(40, Math.round(len * PX)), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    const col = { v: ['#3d7bff', '#1a3a8f'], t: ['#8a5cff', '#3b2178'], a: ['#2bd46b', '#0f5a2c'], fx: ['#ff4fa3', '#7a1f52'] }[kind];
+    const gr = c.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]);
+    rr(c, 4, 3, W - 8, H - 6, 8); c.fillStyle = gr; c.globalAlpha = .55; c.fill(); c.globalAlpha = 1;
+    c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 2; c.stroke();
+    if (kind === 'a') { // waveform
+      c.fillStyle = 'rgba(0,0,0,.45)';
+      for (let y = 8; y < H - 8; y += 3) { const a = (Math.sin(y * .11) * .5 + .5) * (.35 + rnd() * .65) * (W / 2 - 14); c.fillRect(W / 2 - a, y, a * 2, 2); }
+    } else { // filmstrip thumbnails
+      for (let y = 10; y < H - 30; y += 34) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(30, y, W - 40, 28); c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(34, y + 4, W - 48, 20); }
+    }
+    c.save(); c.translate(20, H - 10); c.rotate(-Math.PI / 2); c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '500 12px monospace';
+    c.fillText(name, 0, 0, H - 24); c.restore();
+    return cv;
+  }
+  const NAMES = { v: ['A-cam_014.mp4', 'reel_hook.mov', 'broll_city.mp4', 'drone_02.mp4', 'interview.mov', 'podcast_cam2', 'B-cam_031.mp4', 'ride_pov.mp4'],
+    t: ['TITLE_v3', 'lower_third', 'AI_ad_scene', 'caption_01'], fx: ['Adjustment Layer', 'LUT_cinematic', 'Glow', 'Speed Ramp'],
+    a: ['VO_final.wav', 'dialogue_01.wav'], m: ['music_bed.mp3', 'score_drop.wav'], s: ['sfx_whoosh', 'sfx_riser', 'sfx_hit', 'room_tone'] };
+  const LANES = [{ x: -2.4, k: ['fx', 't'], n: 'V3', gap: .45 }, { x: -1.75, k: ['v', 't'], n: 'V2', gap: .2 }, { x: -1.1, k: ['v'], n: 'V1', gap: .05 },
+    { x: 1.1, k: ['a'], n: 'A1', gap: .25 }, { x: 1.75, k: ['m'], n: 'A2', gap: .05 }, { x: 2.4, k: ['s'], n: 'A3', gap: .5, max: .8 }];
+  const track = new THREE.Group(); scene.add(track);
+  const loopGroup = new THREE.Group();
+  LANES.forEach(L => {
+    let z = -LOOP / 2;
+    while (z < LOOP / 2 - .4) {
+      const len = Math.min((L.max ? .3 : .6) + rnd() * (L.max || 1.9), LOOP / 2 - z - .1), kind = L.k[(rnd() * L.k.length) | 0];
+      const names = NAMES[kind], look = kind === 'm' || kind === 's' ? 'a' : kind, clip = flat(.52, len, clipCanvas(len, look, names[(rnd() * names.length) | 0]));
+      clip.position.set(L.x, .004, z + len / 2); loopGroup.add(clip);
+      z += len + .04 + (rnd() < L.gap ? rnd() * .7 : 0);
+    }
+  });
+  // ruler with timecode labels beside the V2 lane
+  const tcText = s => { const t = Math.floor(s); return '00:00:' + String(t).padStart(2, '0') + ':00'; };
+  for (let i = 0; i < LOOP * 2; i++) {
+    const z = -LOOP / 2 + i * .5, major = i % 2 === 0;
+    const tick = new THREE.Mesh(new THREE.PlaneGeometry(major ? .22 : .1, .012), new THREE.MeshBasicMaterial({ color: 0x8b8b96, toneMapped: false }));
+    tick.rotation.x = -Math.PI / 2; tick.position.set(-2.83 + (major ? 0 : .06), .004, z); loopGroup.add(tick);
+    if (major && i % 4 === 0) {
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 48; const c = cv.getContext('2d');
+      c.fillStyle = '#8b8b96'; c.font = '500 28px monospace'; c.textBaseline = 'middle'; c.fillText(tcText((LOOP / 2 - z)), 4, 24);
+      const lab = flat(.9, .17, cv, .9); lab.rotation.z = Math.PI / 2; lab.position.set(-3.2, .004, z); loopGroup.add(lab);
+    }
+    if (rnd() < .12) { // timeline markers
+      const mk = new THREE.Mesh(new THREE.PlaneGeometry(.09, .09), new THREE.MeshBasicMaterial({ color: [0xffb020, 0xff4fa3, 0x2bd46b, 0x3d7bff][(rnd() * 4) | 0], toneMapped: false }));
+      mk.rotation.x = -Math.PI / 2; mk.rotation.z = Math.PI / 4; mk.position.set(-2.95, .005, z + .25); loopGroup.add(mk);
+    }
+  }
+  // lane separators (static, they run along time)
+  [-2.72, -2.08, -1.42, -.78, .78, 1.42, 2.08, 2.72].forEach(x => {
+    const ln = new THREE.Mesh(new THREE.PlaneGeometry(.008, 40), new THREE.MeshBasicMaterial({ color: 0x22222a, toneMapped: false }));
+    ln.rotation.x = -Math.PI / 2; ln.position.set(x, .003, 0); track.add(ln);
+  });
+  track.add(loopGroup);
+  const loopGroup2 = loopGroup.clone(); loopGroup2.position.z = -LOOP; track.add(loopGroup2);
+  // track headers next to the playhead
+  LANES.forEach(L => {
+    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 40; const c = cv.getContext('2d');
+    c.fillStyle = 'rgba(9,9,11,.85)'; rr(c, 2, 2, 60, 36, 8); c.fill(); c.fillStyle = '#f2f2f4'; c.font = '700 22px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(L.n, 32, 21);
+    const h = flat(.3, .19, cv, 1); h.rotation.z = Math.PI / 2; h.position.set(L.x, .006, .32); scene.add(h);
+  });
+  // playhead: a glowing line across all tracks under the bike, plus a soft vertical glow
+  const PH = 0x3d7bff;
+  const phLine = new THREE.Mesh(new THREE.PlaneGeometry(6, .035), new THREE.MeshBasicMaterial({ color: PH, toneMapped: false }));
+  phLine.rotation.x = -Math.PI / 2; phLine.position.set(0, .007, 0); // playhead line removed (user)
+  const gc = document.createElement('canvas'); gc.width = 256; gc.height = 128; const gx = gc.getContext('2d');
+  const gg = gx.createLinearGradient(0, 128, 0, 0); gg.addColorStop(0, 'rgba(61,123,255,.5)'); gg.addColorStop(.35, 'rgba(61,123,255,.14)'); gg.addColorStop(1, 'rgba(61,123,255,0)'); gx.fillStyle = gg; gx.fillRect(0, 0, 256, 128);
+  // fade the two ends so the glow has no hard rectangle edges
+  gx.globalCompositeOperation = 'destination-in'; const ge = gx.createLinearGradient(0, 0, 256, 0);
+  ge.addColorStop(0, 'rgba(0,0,0,0)'); ge.addColorStop(.3, 'rgba(0,0,0,1)'); ge.addColorStop(.7, 'rgba(0,0,0,1)'); ge.addColorStop(1, 'rgba(0,0,0,0)'); gx.fillStyle = ge; gx.fillRect(0, 0, 256, 128);
+  const phGlow = new THREE.Mesh(new THREE.PlaneGeometry(6, .4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, blending: THREE.AdditiveBlending }));
+  phGlow.position.set(0, .2, 0); // glow removed (user)
+  const tri = new THREE.Mesh(new THREE.CircleGeometry(.09, 3), new THREE.MeshBasicMaterial({ color: PH, toneMapped: false }));
+  tri.rotation.x = -Math.PI / 2; tri.rotation.z = Math.PI / 2; tri.position.set(-3.0, .008, 0); // removed with the playhead
+  // soft contact shadow
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const g = sc.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  rg.addColorStop(0, 'rgba(0,0,0,.85)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .003; scene.add(shadow);
+  // speed streaks
+  const streaks = []; const stMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+  for (let i = 0; i < 40; i++) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(.004, .004, .6 + Math.random() * 1.2), stMat);
+    const side = Math.random() < .5 ? -1 : 1;
+    s.position.set(side * (.75 + Math.random() * 1.4), .15 + Math.random() * 1.4, -10 + Math.random() * 20);
+    scene.add(s); streaks.push(s);
+  }
+
+  /* bike */
+  const bike = new THREE.Group(); scene.add(bike);
+  const wheels = [];
+  const beam = new THREE.SpotLight(0xf4f8ff, 0, 9, .45, .85, 1.4);
+  scene.add(beam); scene.add(beam.target);
+
+
+
+// Livery like Yamaha R7 Icon Blue: blue tank/nose/tail, carbon-fibre side fairing, black exhaust
+  function applyLivery(root) {
+    // carbon fibre: 2x2 twill of fibre tows, each tow shaded across its width (fibre sheen) with fine strands
+    const S = 512, T = 32, cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d');
+    x.fillStyle = '#08080a'; x.fillRect(0, 0, S, S);
+    for (let i = 0; i < S / T; i++) for (let j = 0; j < S / T; j++) {
+      const warp = ((i + j) >> 1) % 2 === 0, px = i * T, py = j * T;
+      const g = warp ? x.createLinearGradient(px, 0, px + T, 0) : x.createLinearGradient(0, py, 0, py + T);
+      g.addColorStop(0, '#050506'); g.addColorStop(.35, warp ? '#3a3b44' : '#1c1d22'); g.addColorStop(.55, warp ? '#2b2c33' : '#141519'); g.addColorStop(1, '#050506');
+      x.fillStyle = g; x.fillRect(px + 1, py + 1, T - 2, T - 2);
+      x.strokeStyle = 'rgba(255,255,255,.05)'; x.lineWidth = 1; x.beginPath();
+      for (let k = 4; k < T; k += 4) { if (warp) { x.moveTo(px + k, py + 1); x.lineTo(px + k, py + T - 1); } else { x.moveTo(px + 1, py + k); x.lineTo(px + T - 1, py + k); } }
+      x.stroke();
+    }
+    const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(6, 6); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
+    const lin = h => new THREE.Color(h).convertSRGBToLinear();
+    // glossy: deep clearcoat + strong environment reflections, like the studio reference
+    // base colours kept moderate: ACES tone mapping shifts very bright blues toward purple
+    const carbon = new THREE.MeshPhysicalMaterial({ map: tex, envMap: studioEnv, color: 0x4a4a52, metalness: .2, roughness: .38, clearcoat: .7, clearcoatRoughness: .03, envMapIntensity: .8, side: THREE.DoubleSide });
+    const blue = new THREE.MeshPhysicalMaterial({ color: lin(0x0b2ee2), envMap: studioEnv, metalness: 0, roughness: .34, clearcoat: .85, clearcoatRoughness: .01, envMapIntensity: .55, side: THREE.DoubleSide, toneMapped: false }); // Yamaha Icon Blue, kept out of ACES so it stays saturated
+    const black = new THREE.MeshStandardMaterial({ color: lin(0x1a1a1d), metalness: .75, roughness: .34 });
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      if (/^bodyshell00[25]$/.test(o.name)) o.material = blue;
+      else if (o.name === 'bodyshell001') o.material = carbon;
+      else if (/^misc_[cd]/.test(o.name) && !/misc_c001/.test(o.name)) o.material = black;
+    });
+  }
+
+  // Re-pose each lower body leg with two-bone IK so the boot lands on its footpeg.
+  // Thigh rotates about the hip and shin about the knee: segment lengths are preserved (no stretching).
+  function fitFeetIK(root, space, opts) {
+    const V = THREE.Vector3, den = a => { if (!a.normalized) return 1; const t = a.array.constructor; return t === Int16Array ? 1 / 32767 : t === Uint16Array ? 1 / 65535 : t === Int8Array ? 1 / 127 : t === Uint8Array ? 1 / 255 : 1; };
+    root.updateMatrixWorld(true); space.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(space.matrixWorld).invert(), meshes = [];
+    root.traverse(o => { if (o.isMesh) meshes.push(o); });
+    const data = meshes.map(o => { const a = o.geometry.attributes.position, k = den(a), M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), pts = new Float32Array(a.count * 3), v = new V();
+      for (let i = 0; i < a.count; i++) { v.set(a.getX(i) * k, a.getY(i) * k, a.getZ(i) * k).applyMatrix4(M); pts.set([v.x, v.y, v.z], i * 3); } return { o, M, pts }; });
+    const each = f => data.forEach(d => { for (let i = 0; i < d.pts.length; i += 3) f(d.pts[i], d.pts[i + 1], d.pts[i + 2]); });
+    const cen = (test) => { const c = new V(); let n = 0; each((x, y, z) => { if (test(x, y, z)) { c.x += x; c.y += y; c.z += z; n++; } }); return n ? c.multiplyScalar(1 / n) : null; };
+    const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const out = {};
+    const legs = [-1, 1].map(s => {
+      let ymin = 1e9; each((x, y) => { if (Math.sign(x) === s) ymin = Math.min(ymin, y); });
+      let toe = 1e9; each((x, y, z) => { if (Math.sign(x) === s && y < ymin + .05) toe = Math.min(toe, z); });
+      const F0 = cen((x, y, z) => Math.sign(x) === s && y < ymin + .05); F0.y = ymin; F0.z = toe + (opts.foot || .05);   // contact point on the sole (instep when opts.foot ~ .15)
+      let kz = 1e9; each((x, y, z) => { if (x * s > .05 && y > opts.kneeLo && y < opts.kneeHi) kz = Math.min(kz, z); });
+      const K = cen((x, y, z) => x * s > .05 && y > opts.kneeLo && y < opts.kneeHi && z < kz + .07); K.z += .05; // knee joint, just behind kneecap
+      const H = cen((x, y, z) => x * s > .05 && y > opts.hipY - .05 && y < opts.hipY + .05 && z > K.z + .2);
+      let hz = -1e9; each((x, y, z) => { if (x * s > .05 && y > opts.hipY - .05 && y < opts.hipY + .05 && z < K.z + .6) hz = Math.max(hz, z); });
+      H.z = Math.max(H.z, hz - .09);   // real hip joint sits near the back of the seat, not mid-thigh
+      const F1 = new V(s * opts.pegX, opts.pegY, opts.pegZ);
+      // ankle inside the boot; the boot keeps (almost) its own orientation so the sole sits flat on the peg, toe slightly down
+      const A = F0.clone().lerp(K, .24), A0 = new V(F0.x, A.y, A.z);
+      const tmpS = new THREE.Quaternion().setFromUnitVectors(F0.clone().sub(K).normalize(), F1.clone().sub(K).normalize());
+      const Rb = new THREE.Quaternion().slerp(tmpS, .4);
+      const At = F1.clone().add(A0.clone().sub(F0).applyQuaternion(Rb));                    // where the ankle must go
+      const SC = opts.shin || 1, lt = H.distanceTo(K), ls = K.distanceTo(A0) * SC, d = Math.min(H.distanceTo(At), lt + ls - 1e-3);
+      const dir = At.clone().sub(H).normalize(), pole = K.clone().sub(H); pole.sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
+      const aa = (lt * lt + d * d - ls * ls) / (2 * d), h = Math.sqrt(Math.max(0, lt * lt - aa * aa));
+      const K1 = H.clone().add(dir.clone().multiplyScalar(aa)).add(pole.clone().multiplyScalar(h));
+      const A1 = K1.clone().add(At.clone().sub(K1).normalize().multiplyScalar(ls));
+      const qT = new THREE.Quaternion().setFromUnitVectors(K.clone().sub(H).normalize(), K1.clone().sub(H).normalize());
+      const qS = new THREE.Quaternion().setFromUnitVectors(A0.clone().sub(K).normalize(), A1.clone().sub(K1).normalize());
+      const u = A0.clone().sub(K).normalize().sub(H.clone().sub(K).normalize()).normalize();   // knee split plane
+      const ua = F0.clone().sub(A0).normalize().sub(K.clone().sub(A0).normalize()).normalize(); // ankle split plane
+      out[s] = { H: H.toArray().map(v => +v.toFixed(3)), K: K.toArray().map(v => +v.toFixed(3)), K1: K1.toArray().map(v => +v.toFixed(3)), A1: A1.toArray().map(v => +v.toFixed(3)), F0: F0.toArray().map(v => +v.toFixed(3)), lt: +lt.toFixed(3), ls: +ls.toFixed(3) };
+      const ax = A0.clone().sub(K).normalize();
+      return { s, H, K, K1, A0, A1, qT, qS, Rb, u, ua, ax, SC };
+    });
+    const segD = (p, a, b) => { const ab = b.clone().sub(a), t = Math.min(1, Math.max(0, p.clone().sub(a).dot(ab) / ab.lengthSq())); return p.distanceTo(a.clone().add(ab.multiplyScalar(t))); };
+    data.forEach(({ o, M, pts }) => {
+      const Mi = new THREE.Matrix4().copy(M).invert(), res = new Float32Array(pts.length), p = new V(), t1 = new V(), t2 = new V();
+      for (let i = 0; i < pts.length; i += 3) {
+        p.set(pts[i], pts[i + 1], pts[i + 2]); let q = p.clone();
+        const L = legs[p.x < 0 ? 0 : 1];
+        const side = ss(.0, .06, p.x * L.s), below = 1 - ss(L.H.y - .02, L.H.y + .08, p.y);
+        const w = side * below;
+        if (w > 0) {
+          // every part is R*(p - joint) + joint' : blend rotations (slerp) across knee and ankle -> joints bend, never pinch
+          const ws = ss(-.07, .07, t1.copy(p).sub(L.K).dot(L.u));
+          const pc = p.clone(); if (L.SC !== 1) { const ax = pc.clone().sub(L.K).dot(L.ax), al = L.A0.clone().sub(L.K).length();
+            const sh = Math.min(Math.max(ax, 0), al) * (1 - L.SC) + Math.max(0, ax - al) * (1 - L.SC) * 0; pc.addScaledVector(L.ax, -sh * ws); }
+          t2.copy(pc).sub(L.K).applyQuaternion(L.qT.clone().slerp(L.qS, ws)).add(L.K1);
+          const wa = ss(-.08, .08, t1.copy(p).sub(L.A0).dot(L.ua));
+          if (wa > 0) { const t3 = pc.clone().sub(L.A0.clone().addScaledVector(L.ax, -L.A0.clone().sub(L.K).length() * (1 - L.SC))).applyQuaternion(L.qS.clone().slerp(L.Rb, wa)).add(L.A1); t2.lerp(t3, ws); }
+          q.lerp(t2, w);
+        }
+        q.applyMatrix4(Mi); res[i] = q.x; res[i + 1] = q.y; res[i + 2] = q.z;
+      }
+      o.geometry.setAttribute('position', new THREE.BufferAttribute(res, 3)); o.geometry.computeBoundingSphere();
+    });
+    return out;
+  }
+
+  /* bike effects: head/tail light glow, hazard blinkers, exhaust flame on throttle */
+  let riderG = null; const hazards = []; let flame = null, flameIn = null, flameLight = null, flameGlow = null; const headGlows = [];
+  const glowTex = c => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d');
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(.1, c); g.addColorStop(.32, c.replace(/[\d.]+\)$/, '.18)')); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv);
+  };
+  const glow = (c, size, pos) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+    sp.scale.set(size, size, 1); sp.position.copy(pos); bike.add(sp); return sp;
+  };
+  const boxOf = n => { const o = bike.getObjectByName(n); return o ? new THREE.Box3().setFromObject(o) : null; };
+  function addBikeFx() {
+    const V = THREE.Vector3, hl = boxOf('headlight_l'), drl = boxOf('chassis008'), tl = boxOf('taillight_l001') || boxOf('taillight_l'), fi = boxOf('misc_h003'),
+      ex = boxOf('misc_d001') || boxOf('misc_d');
+    // lights: the lens meshes themselves glow (emissive); sprites are only a tight bloom on the lens, no floating balls
+    const lit = (n, col, k) => { const o = bike.getObjectByName(n); if (!o || !o.material) return null;
+      o.material = o.material.clone(); o.material.emissive = new THREE.Color(col); o.material.emissiveIntensity = k; o.material.toneMapped = false; return o.material; };
+    lit('headlight_l', 0xf2f6ff, 2.2); lit('chassis008', 0xf2f6ff, 1.6);
+    const tailM = lit('taillight_l001', 0xff1a0a, 2.4) || lit('taillight_l', 0xff1a0a, 2.4);
+    const indM = lit('misc_h003', 0xff8a10, 0); if (indM) hazards.push({ mat: indM, on: 2.6 });
+    if (hl) { const c = hl.getCenter(new V()); c.z = hl.min.z - .012; headGlows.push(glow('rgba(240,246,255,.9)', .07, c)); }
+    if (tl) { const c = tl.getCenter(new V()); c.z = tl.max.z + .01; const tg = glow('rgba(255,30,10,.9)', .1, c); tg.material.opacity = .75;
+      [-1, 1].forEach(sx => hazards.push(glow('rgba(255,150,20,.95)', .13, new V(sx * .13, tl.min.y - .03, tl.max.z - .05))));
+      const rl = new THREE.PointLight(0xff8a1a, 0, .9, 2); rl.position.set(0, tl.min.y - .02, tl.max.z + .05); bike.add(rl); hazards.push({ light: rl, on: 1.6 }); }
+    if (fi) { const c = fi.getCenter(new V()); [fi.min.x + .015, fi.max.x - .015].forEach(x => {
+        hazards.push(glow('rgba(255,150,20,.95)', .14, new V(x, c.y, fi.min.z - .008)));
+        // a small orange light so the blink actually spills onto the fairing and the floor (real glow, not a sticker)
+        const fl = new THREE.PointLight(0xff8a1a, 0, .9, 2); fl.position.set(x * 1.12, c.y, fi.min.z - .06); bike.add(fl); hazards.push({ light: fl, on: 1.8 }); }); }
+    if (ex) {
+      const out = new V((ex.min.x + ex.max.x) / 2, (ex.min.y + ex.max.y) / 2, ex.max.z + .005);
+      const dir = new V(.12, .3, 1).normalize(), q = new THREE.Quaternion().setFromUnitVectors(new V(0, 0, 1), dir);
+      // flame texture: bright at the nozzle (cone base), fading out to the tip
+      const fc = document.createElement('canvas'); fc.width = 4; fc.height = 64; const fx = fc.getContext('2d');
+      const fg = fx.createLinearGradient(0, 0, 0, 64); fg.addColorStop(0, 'rgba(255,255,255,0)'); fg.addColorStop(.6, 'rgba(255,255,255,.55)'); fg.addColorStop(1, 'rgba(255,255,255,1)');
+      fx.fillStyle = fg; fx.fillRect(0, 0, 4, 64); const ftex = new THREE.CanvasTexture(fc);
+      const cone = (r, h, col) => { const g = new THREE.ConeGeometry(r, h, 18, 1, true); g.translate(0, h / 2, 0); g.rotateX(Math.PI / 2); // base at nozzle, tip backwards
+        const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, map: ftex, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+        m.position.copy(out); m.quaternion.copy(q); m.visible = false; bike.add(m); return m; };
+      flame = cone(.045, .55, 0xff5a14); flameIn = cone(.024, .3, 0x9fdcff);
+      flameGlow = glow('rgba(255,120,30,.9)', .32, out); flameGlow.material.opacity = 0;
+      flameLight = new THREE.PointLight(0xff7a2a, 0, 2.2, 2); flameLight.position.copy(out); bike.add(flameLight);
+    }
+  }
+
+  const gl = new THREE.GLTFLoader();
+  gl.setMeshoptDecoder(MeshoptDecoder);
+  gl.load('models/bike.glb', gltf => {
+    const m = gltf.scene;
+    applyLivery(m);
+    const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3());
+    const sc = 2.1 / size.z; m.scale.setScalar(sc);
+    box.setFromObject(m); const c = box.getCenter(new THREE.Vector3());
+    m.position.set(-c.x, -box.min.y, -c.z);
+    m.traverse(o => {
+      if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; if (o.material) o.material.envMapIntensity = .9; }
+      if (/^wheel_l[fr]|^bikedisc_[fr]/.test(o.name)) {
+        // spin each wheel part around the bike's X axis expressed in the part's local frame
+        o.userData.axis = new THREE.Vector3(1, 0, 0).applyQuaternion(o.quaternion.clone().invert());
+        wheels.push(o);
+      }
+    });
+    bike.add(m);
+    box.setFromObject(bike);
+    const front = box.min.z;
+    beam.position.set(0, .78, front + .12); beam.target.position.set(0, 0, front - 4); beam.intensity = 5.5;
+    addBikeFx();
+    real = Math.max(real, 80);
+    loadRider();
+  }, e => { if (e.total) real = Math.min(80, e.loaded / e.total * 80); else real = Math.min(75, real + 4); },
+  err => { console.error(err); real = 100; ready = true; });
+
+  // rider (Jatin), seated in a tuck on the bike; moves with the bike group
+  function loadRider() {
+    const done = () => { real = 100; ready = true; intro = 0; };
+    gl.load('models/rider.glb', gltf => {
+      const m = gltf.scene, w = new THREE.Group();
+      m.rotation.y = Math.PI; m.scale.setScalar(.6); w.add(m);
+      const b = new THREE.Box3().setFromObject(w), ce = b.getCenter(new THREE.Vector3());
+      m.position.set(-ce.x, -b.min.y, -ce.z);
+      m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; if (o.material) o.material.envMapIntensity = .6; } });
+      // fitted so both palms sit on the clip-on grips: palm midpoint (pm) is mapped onto the grip midpoint
+      w.position.set(.025 - .0035, .31 - .9215, .02 + .4065); w.rotation.z = .06;
+      const fitG = new THREE.Group(); fitG.add(w); fitG.position.set(0, .91, -.372); fitG.rotation.y = .066; fitG.scale.setScalar(.9);
+      bike.add(fitG); riderG = fitG;
+      fitFeetIK(fitG, bike, { pegX: .255, pegY: .405, pegZ: .311, kneeLo: .52, kneeHi: .8, hipY: .8, foot: .16 }); // two-bone IK: boots onto the footpegs, leg lengths kept
+      done();
+    }, e => { if (e.total) real = Math.min(99, 80 + e.loaded / e.total * 20); },
+    err => { console.error(err); done(); });
+  }
+
+  /* scroll -> camera */
+  let tops = [];
+  function measure() { tops = sections.map(s => s.offsetTop); }
+  function sample() {
+    const y = scrollY + innerHeight * .5;
+    let i = 0; while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+    const h = (i < tops.length - 1 ? tops[i + 1] : document.body.scrollHeight) - tops[i];
+    const t = Math.max(0, Math.min(1, (y - tops[i]) / h));
+    const a = KEYS[i], b = KEYS[Math.min(i + 1, KEYS.length - 1)];
+    // hold each pose for the middle of the section, blend near the end
+    const k = smooth(Math.max(0, Math.min(1, (t - .55) / .45)));
+    const mb = mobile();
+    const P = mb ? 'm' : 'p';
+    return {
+      i,
+      p: a[P].map((v, j) => v + (b[P][j] - v) * k),
+      t: (mb && a.mt || a.t).map((v, j) => v + ((mb && b.mt || b.t)[j] - v) * k),
+      s: mb ? 0 : a.s + (b.s - a.s) * k
+    };
+  }
+
+  const camPos = new THREE.Vector3(6, 3, -8), camTgt = new THREE.Vector3(0, .5, 0);
+  const footEl = $('footer'); let liftSm = 0;
+  const orb = { r: null, th: 0, y: 0 };
+  let shift = 0, intro = RM ? 1 : -1, lastY = scrollY, vel = 0, dist = 0, mx = 0, my = 0, throttle = 0, thrSm = 0, lean = 0, surge = 0, pitch = 0, svSm = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; if (e.target === canvas || e.target.closest('section') && !e.target.closest('a,button,.panel,.skill')) throttle = 1; });
+  addEventListener('pointerup', () => throttle = 0);
+  { const tb = $('#throttle'), on = v => { throttle = v; tb.classList.toggle('on', !!v); };
+    tb.addEventListener('pointerdown', e => { e.preventDefault(); tb.setPointerCapture(e.pointerId); on(1); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => tb.addEventListener(t, () => on(0)));
+    tb.addEventListener('contextmenu', e => e.preventDefault());
+    tb.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); on(1); } });
+    tb.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') on(0); });
+    tb.addEventListener('blur', () => on(0));
+    tb.addEventListener('pointerdown', () => $('#thr-hint').classList.add('gone'), { once: true }); }
+
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); measure();
+  }
+  addEventListener('resize', resize); addEventListener('load', measure); resize();
+
+  let hudTick = 0; const hudEls = ['.hud-sec', '.hud-speed', '#throttle'].map(q => $(q)).filter(Boolean);
+  const contentEls = $$('main .skill, main .panel, main .work, main .tool, main .poster, main .logo-card, main .stat, main h1, main h2, main p, main .btn, main .chip, main .sub-head h3, main .tag, footer');
+  // only content inside the bottom band of the screen can collide with the HUD; an observer keeps that short list for us
+  const band = new Set(); let bandIO;
+  const mkBand = () => { bandIO && bandIO.disconnect(); band.clear();
+    bandIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? band.add(e.target) : band.delete(e.target)), { rootMargin: `-${Math.max(0, innerHeight - 180)}px 0px 0px 0px` });
+    contentEls.forEach(el => bandIO.observe(el)); };
+  mkBand(); addEventListener('resize', () => { clearTimeout(mkBand.t); mkBand.t = setTimeout(mkBand, 200); });
+  let hudBoxes = []; const measureHud = () => { hudBoxes = hudEls.map(e => e.getBoundingClientRect()).filter(r => r.width); }; addEventListener('resize', measureHud); setTimeout(measureHud, 500);
+  const tcEl = $('#tc'), kmh = $('#kmh'), gear = $('#gear'), hudN = $('#hud-n'), hudName = $('#hud-name'), prog = $('#prog');
+  const navLinks = $$('.links a'); const gears = ['N', '1', '2', '3', '4', '5', '6'];
+  let lastSec = -1;
+  const clock = new THREE.Clock(); let speedSm = 0;
+  const tmpV = new THREE.Vector3();
+
+  (function loop() {
+    const dt = Math.min(clock.getDelta(), .05), time = clock.elapsedTime;
+    const dy = scrollY - lastY; lastY = scrollY;
+    vel += (Math.abs(dy) / Math.max(dt, .001) / 1000 - vel) * .08;
+    const target = .6 + Math.min(vel, 6) * 1.6 + throttle * 5;
+    speedSm += (target - speedSm) * (1 - Math.exp(-dt * 2.5));
+    dist += speedSm * dt * 3;
+
+    const st = sample();
+    if (intro >= 0) intro = Math.min(1, intro + dt * .45);
+    const ik = intro < 0 ? 0 : 1 - Math.pow(1 - intro, 3);
+    // orbit around the bike (angle / radius / height) so the camera never cuts through it
+    const f = RM ? 1 : 1 - Math.exp(-dt * 3.2);
+    const dx = st.p[0] - st.t[0], dz = st.p[2] - st.t[2];
+    const goalR = Math.hypot(dx, dz) * (1 + (1 - ik) * 1.2), goalTh = Math.atan2(dx, dz), goalY = st.p[1] + (1 - ik) * 2.5;
+    if (orb.r === null) { orb.r = goalR; orb.th = goalTh; orb.y = goalY; }
+    let dTh = goalTh - orb.th; dTh = Math.atan2(Math.sin(dTh), Math.cos(dTh));
+    orb.th += dTh * f; orb.r += (goalR - orb.r) * f; orb.y += (goalY - orb.y) * f;
+    camTgt.lerp(tmpV.set(...st.t), f);
+    shift += (st.s - shift) * f;
+    camPos.set(camTgt.x + Math.sin(orb.th) * orb.r, orb.y, camTgt.z + Math.cos(orb.th) * orb.r);
+    camera.position.copy(camPos);
+    camera.position.x += mx * .25; camera.position.y -= my * .18;
+    if (thrSm > .05 && !RM) camera.position.add(tmpV.set((Math.random() - .5) * .012, (Math.random() - .5) * .012, 0).multiplyScalar(thrSm));
+    camera.lookAt(camTgt);
+    { const fr = footEl.getBoundingClientRect(), up = Math.max(0, innerHeight - fr.top); liftSm += (up - liftSm) * .35;   // footer on screen -> lift the scene so the bike stays fully visible above it
+      camera.setViewOffset(innerWidth, innerHeight, -shift * innerWidth, liftSm * .9, innerWidth, innerHeight); }
+
+    // motion
+    wheels.forEach(w => w.rotateOnAxis(w.userData.axis, -speedSm * dt * 3 / .33));
+    const lz = dist % LOOP; loopGroup.position.z = lz; loopGroup2.position.z = lz - LOOP;
+    { const cd = camera.position.length(), nz = Math.abs(camera.position.z) / Math.max(.001, cd);
+      phGlow.material.opacity = (.7 + Math.sin(time * 6) * .15) * (1 - .8 * nz * nz);   // head-on it would read as a flat band, so it fades
+      scene.fog.near = Math.max(4, cd + 1.2); scene.fog.far = scene.fog.near + 5.5; }        // the bike is never fogged, even from far camera shots
+    // scroll drives the bike: it leans into the scroll, surges forward when you scroll down, squats back scrolling up
+    { svSm += ((RM ? 0 : Math.max(-1, Math.min(1, (window.__scrollV || 0) / 3200))) - svSm) * (1 - Math.exp(-dt * 3)); const sv = svSm; const k = 1 - Math.exp(-dt * 3);
+      lean += ((-mx * .06 - sv * .09) - lean) * k;
+      surge += ((-sv * .18) - surge) * (1 - Math.exp(-dt * 2));
+      pitch += ((sv > 0 ? -sv * .035 : -sv * .02) + thrSm * -.025 - pitch) * k;
+      bike.rotation.z = lean; bike.rotation.x = pitch; bike.position.z = surge;
+      bike.position.y = RM ? 0 : Math.sin(time * 18) * .0015 * speedSm; }
+    thrSm += (throttle - thrSm) * (1 - Math.exp(-dt * 6));
+    if (flame) {
+      const on = thrSm > .03, fl = .75 + Math.random() * .5;
+      flame.visible = flameIn.visible = on;
+      flame.scale.set(1, 1, thrSm * fl); flameIn.scale.set(1, 1, thrSm * fl * 1.1);
+      flame.material.opacity = .75 + Math.random() * .25; flameLight.intensity = thrSm * (3 + Math.random() * 2);
+      flameGlow.material.opacity = thrSm * (.7 + Math.random() * .3);
+    }
+    const blinkOn = RM ? false : (time % 1) < .5; hazards.forEach(h => { if (h.light) h.light.intensity = blinkOn ? h.on : 0; else if (h.mat) h.mat.emissiveIntensity = blinkOn ? h.on : 0; else h.material.opacity = blinkOn ? .85 : 0; });
+    headGlows.forEach(g => g.material.opacity = .6);
+    const fov = 32 + (RM ? 0 : thrSm * 6); if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    stMat.opacity = RM ? 0 : Math.min(.75, Math.max(0, (speedSm - 1.2) * .12) + thrSm * .45);
+    streaks.forEach(s => { s.position.z += speedSm * dt * 6; if (s.position.z > 10) s.position.z = -10; });
+
+    // HUD
+    kmh.textContent = Math.round(speedSm * 38);
+    { const fr = Math.floor((12 + dist) * 25), ff = fr % 25, ss = Math.floor(fr / 25) % 60, mm = Math.floor(fr / 1500) % 60, p2 = n => String(n).padStart(2, '0');
+      tcEl.textContent = '00:' + p2(mm) + ':' + p2(ss) + ':' + p2(ff); }
+    if (st.i !== lastSec) {
+      lastSec = st.i;
+      hudN.textContent = String(st.i + 1).padStart(2, '0');
+      hudName.textContent = sections[st.i].dataset.name;
+      gear.textContent = gears[st.i];
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + sections[st.i].id));
+    }
+    // hide the HUD + throttle whenever page content sits underneath them (PC and phone)
+    if ((hudTick = (hudTick + 1) % 4) === 0) {
+      if (!hudBoxes.length) measureHud(); const boxes = hudBoxes;
+      let hit = false;
+      for (const el of band) {
+        const r = el.getBoundingClientRect(); if (r.bottom < innerHeight - 160 || r.top > innerHeight || !r.width) continue;
+        if (boxes.some(h => r.left < h.right && r.right > h.left && r.top < h.bottom && r.bottom > h.top)) { hit = true; break; }
+      }
+      document.body.classList.toggle('dense', hit);
+    }
+    if (!HAS_GSAP || RM) prog.style.height = (scrollY / Math.max(1, document.body.scrollHeight - innerHeight) * 100) + '%';
+
+    if (dt > .028) { if (++slowFrames > 45 && pr > .85) { pr = Math.max(.85, pr - .2); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); slowFrames = 0; } } else slowFrames = Math.max(0, slowFrames - 1);
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
