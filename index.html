@@ -35,7 +35,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   ::selection{background:var(--accent);color:#fff}
 
   /* ---------- 3D stage ---------- */
-  #stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  #stage{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;z-index:0;display:block}
   .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
     background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.38) 100%)}
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;
@@ -177,7 +177,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   .panel{border-radius:22px;padding:34px}
 
   /* hero */
-  #hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.72) 0%,rgba(9,9,11,.4) 35%,transparent 60%);pointer-events:none}
+  #hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.72) 0%,rgba(9,9,11,.4) 35%,transparent 60%);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%)}
   #hero .wrap{position:relative}
   #hero .hero-text{max-width:600px}
   #hero p,.panel p{text-shadow:0 1px 12px rgba(0,0,0,.8)}
@@ -314,7 +314,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
 
   /* contact */
   #contact{text-align:left;align-items:center}
-  #contact::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.88) 0%,rgba(9,9,11,.55) 38%,transparent 62%);pointer-events:none}
+  #contact::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.88) 0%,rgba(9,9,11,.55) 38%,transparent 62%);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%)}
   #contact .wrap{position:relative}
   #contact .wrap>*{max-width:560px}
   #contact .socials{justify-content:flex-start}
@@ -338,6 +338,16 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   main{overflow-x:clip}
   .thr-hint{position:fixed;z-index:56;left:72px;bottom:calc(30px + env(safe-area-inset-bottom));color:var(--muted);pointer-events:none;transition:opacity .4s;display:none}
   @media (pointer:coarse) and (max-width:1000px){.thr-hint{display:block}}
+  @media (pointer:coarse), (max-width:1000px){
+    *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+    body::after{display:none}
+    .panel,.skill,.tool,.stat{background-color:rgba(14,14,20,.84)!important}
+    .work,.poster,.logo-card{background-color:rgba(14,14,20,.9)}
+    nav.solid,footer{background:rgba(9,9,11,.95)}
+    .btn-ghost{background-color:rgba(22,24,34,.82)!important}
+    .play{background:rgba(20,20,28,.6)}
+    .hud-speed{background:rgba(9,9,11,.85)}
+  }
   body.dense .thr-hint,body.end .thr-hint,.thr-hint.gone{opacity:0}
   html{scrollbar-color:#2a2a33 var(--bg)}
 
@@ -836,7 +846,8 @@ const smooth = x => x * x * (3 - 2 * x);
   catch (e) { canvas.style.display = 'none'; real = 100; ready = true; return; }
 
   const mobile = () => innerWidth < 1000;
-  let pr = Math.min(devicePixelRatio, innerWidth < 1000 ? 1.35 : 1.5); renderer.setPixelRatio(pr);
+  const PR_MAX = Math.min(devicePixelRatio, innerWidth < 1000 ? 1.6 : 1.5), PR_MIN = Math.min(PR_MAX, innerWidth < 1000 ? 1.1 : .85);
+  let pr = PR_MAX; renderer.setPixelRatio(pr);
   let slowFrames = 0;   // adaptive resolution: if frames run slow for a while, drop the render scale so scrolling stays smooth
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1194,11 +1205,18 @@ const smooth = x => x * x * (3 - 2 * x);
     tb.addEventListener('blur', () => on(0));
     tb.addEventListener('pointerdown', () => $('#thr-hint').classList.add('gone'), { once: true }); }
 
-  function resize() {
-    const w = innerWidth, h = innerHeight;
+  // size the 3D to the tallest viewport (address bar hidden). Phones fire resize all through the bar's slide;
+  // reallocating the canvas then is what stuttered and flashed at the start of a scroll, so height-only nudges are ignored.
+  const lvh = Object.assign(document.createElement('div'), { style: 'position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none' });
+  document.body.appendChild(lvh);
+  let lastW = 0, lastH = 0;
+  function resize(force) {
+    const w = innerWidth, h = Math.max(innerHeight, lvh.offsetHeight || 0);
+    if (force !== true && w === lastW && Math.abs(h - lastH) < 160) { measure(); return; }
+    lastW = w; lastH = h;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); cine.resize(); measure();
   }
-  addEventListener('resize', resize); addEventListener('load', measure); resize();
+  addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(() => resize(true), 300)); addEventListener('load', measure); resize(true);
 
   let hudTick = 0; const hudEls = ['.hud-sec', '.hud-speed', '#throttle'].map(q => $(q)).filter(Boolean);
   const contentEls = $$('main .skill, main .panel, main .work, main .tool, main .poster, main .logo-card, main .stat, main h1, main h2, main p, main .btn, main .chip, main .sub-head h3, main .tag, footer');
@@ -1241,7 +1259,7 @@ const smooth = x => x * x * (3 - 2 * x);
     if (thrSm > .05 && !RM) camera.position.add(tmpV.set((Math.random() - .5) * .012, (Math.random() - .5) * .012, 0).multiplyScalar(thrSm));
     camera.lookAt(camTgt);
     { const fr = footEl.getBoundingClientRect(), up = Math.max(0, innerHeight - fr.top); liftSm += (up - liftSm) * .35;   // footer on screen -> lift the scene so the bike stays fully visible above it
-      camera.setViewOffset(innerWidth, innerHeight, -shift * innerWidth, liftSm * .9, innerWidth, innerHeight); }
+      camera.setViewOffset(innerWidth, lastH || innerHeight, -shift * innerWidth, liftSm * .9, innerWidth, lastH || innerHeight); }
 
     // motion
     wheels.forEach(w => w.rotateOnAxis(w.userData.axis, -speedSm * dt * 3 / .33));
@@ -1294,7 +1312,7 @@ const smooth = x => x * x * (3 - 2 * x);
     if (!HAS_GSAP || RM) prog.style.height = (scrollY / Math.max(1, document.body.scrollHeight - innerHeight) * 100) + '%';
 
     // slow device: first the reflection goes, then the blur, then the resolution
-    if (dt > .028) { if (++slowFrames > 45) { slowFrames = 0; if (!cine.stepDown() && pr > .85) { pr = Math.max(.85, pr - .2); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); cine.resize(); } } } else slowFrames = Math.max(0, slowFrames - 1);
+    if (dt > .028) { if (++slowFrames > 45) { slowFrames = 0; if (!cine.stepDown() && pr > PR_MIN) { pr = Math.max(PR_MIN, pr - .15); renderer.setPixelRatio(pr); resize(true); } } } else slowFrames = Math.max(0, slowFrames - 1);
     cine.render({ time, dist, speed: speedSm, thr: thrSm });
     requestAnimationFrame(loop);
   })();
