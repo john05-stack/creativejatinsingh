@@ -37,7 +37,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   /* ---------- 3D stage ---------- */
   #stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
   .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%)}
+    background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.38) 100%)}
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   main{position:relative;z-index:2}
@@ -92,36 +92,46 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   .btn-red{background:#2a66f2;color:#fff}
   /* ===== Apple-style glass: frosted body, bevel + emboss, silver "editor" edge; on hover the edge runs blue <-> silver ===== */
   @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-  .panel,.skill,.tool,.stat,.work,.poster,.logo-card{position:relative;border:1px solid transparent!important;
+  .panel,.stat,.work,.poster,.logo-card{position:relative;border:1px solid transparent!important;
     background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%,rgba(255,255,255,.035)),rgba(16,16,22,.5);
     -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.05),inset 0 -1px 0 rgba(0,0,0,.55),
       inset 0 22px 30px -26px rgba(255,255,255,.16),inset 0 -22px 30px -24px rgba(0,0,0,.55),0 22px 44px -26px rgba(0,0,0,.75);
     transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-  .panel,.skill,.tool,.stat{background-image:radial-gradient(120% 90% at var(--mx,20%) var(--my,0%),rgba(61,123,255,0),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 45%,rgba(255,255,255,.035))}
-  .panel:hover,.skill:hover,.tool:hover,.stat:hover{background-image:radial-gradient(120% 90% at var(--mx,20%) var(--my,0%),rgba(61,123,255,.2),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(255,255,255,.04))}
-  .panel::after,.skill::after,.tool::after,.stat::after,.work::after,.poster::after,.logo-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:3;
+  .panel::after,.stat::after,.work::after,.poster::after,.logo-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:3;
     background:conic-gradient(from var(--ang),rgba(255,255,255,.9),rgba(150,160,180,.18) 18%,rgba(240,244,252,.75) 34%,rgba(120,130,150,.15) 52%,rgba(225,232,246,.8) 68%,rgba(140,150,170,.2) 84%,rgba(255,255,255,.9));
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;transition:opacity .35s}
-  .panel:hover::after,.skill:hover::after,.tool:hover::after,.stat:hover::after,.work:hover::after,.poster:hover::after,.logo-card:hover::after{opacity:1;animation:edgeRun 2.6s linear infinite;
+  .panel:hover::after,.stat:hover::after,.work:hover::after,.poster:hover::after,.logo-card:hover::after{opacity:1;animation:edgeRun 2.6s linear infinite;
     background:conic-gradient(from var(--ang),#f4f6fb,#3d7bff 16%,#c9d1e2 32%,#2a66f2 50%,#f4f6fb 66%,#6a9aff 82%,#f4f6fb)}
   @keyframes edgeRun{to{--ang:360deg}}
   .work::before,.poster::before,.logo-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.6),inset 0 26px 34px -30px rgba(255,255,255,.22),inset 0 -26px 34px -28px rgba(0,0,0,.6)}
-  .panel{border-radius:22px}
+  .panel{border-radius:22px;background-color:rgba(12,12,17,.74)}
+  .panel .when,.panel .years span,.panel .legend span,.panel .stat .txt,.panel .job h3 em{color:#b6b8c4}.panel .chip{border-color:#4a4d5c}
   /* ===== liquid-glass buttons: clear glass pill, specular light that follows the pointer, springy press ===== */
   .btn-ghost{position:relative;color:var(--text);border:0;isolation:isolate;
     background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.08));
     -webkit-backdrop-filter:blur(10px) saturate(180%) brightness(1.08);backdrop-filter:blur(10px) saturate(180%) brightness(1.08);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.14),
       inset 0 -10px 16px -10px rgba(140,175,255,.35),inset 0 8px 12px -10px rgba(255,255,255,.45),0 10px 26px -12px rgba(0,0,0,.7);
-    transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s}
-  .btn-ghost::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
-    background:radial-gradient(70px 44px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.42),rgba(160,190,255,.12) 45%,transparent 70%)}
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1),background-color .25s}
   .btn-ghost::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
     background:linear-gradient(115deg,rgba(255,255,255,.9),rgba(150,180,255,.35) 30%,rgba(255,255,255,.15) 55%,rgba(170,200,255,.6) 80%,rgba(255,255,255,.85));
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55}
-  .btn-ghost:hover{transform:scale(1.05)}.btn-ghost:hover::before{opacity:1}
+  /* every button: a blue line runs round the edge; on hover the pill fills blue and the edge turns solid white */
+  .btn{position:relative}
+  .btn-ghost::after,.btn-red::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.6px;pointer-events:none;opacity:1;
+    background:conic-gradient(from var(--ang),transparent 0 58%,rgba(61,123,255,.25) 70%,#3d7bff 88%,#cfe0ff 97%,#fff 99%,transparent 100%),linear-gradient(115deg,rgba(255,255,255,.5),rgba(150,180,255,.2) 30%,rgba(255,255,255,.1) 55%,rgba(170,200,255,.34) 80%,rgba(255,255,255,.48));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    filter:drop-shadow(0 0 3px rgba(61,123,255,.55));animation:edgeRun 3.6s linear infinite}
+  .btn-red::after{background:conic-gradient(from var(--ang),transparent 0 62%,rgba(190,212,255,.35) 76%,#dbe7ff 92%,#fff 99%,transparent 100%);filter:drop-shadow(0 0 3px rgba(170,200,255,.5))}
+  @media (hover:hover){
+    .btn-ghost:hover{background:#2a66f2;color:#fff;box-shadow:none;transform:scale(1.05)}
+    .btn-ghost:hover::after{background:#fff;filter:none;animation:none}
+    .btn-red:hover{background:#fff;color:#1f55d6}
+    .btn-red:hover::after{background:#2a66f2;filter:none;animation:none}
+  }
+  .btn-ghost:focus-visible{background:#2a66f2;color:#fff}.btn-red:focus-visible,.btn-red:active{background:#fff;color:#1f55d6}
   .btn-ghost:active{transform:scale(.96);transition-duration:.12s}
 
 
@@ -167,7 +177,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   .panel{border-radius:22px;padding:34px}
 
   /* hero */
-  #hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.85) 0%,rgba(9,9,11,.5) 35%,transparent 60%);pointer-events:none}
+  #hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.72) 0%,rgba(9,9,11,.4) 35%,transparent 60%);pointer-events:none}
   #hero .wrap{position:relative}
   #hero .hero-text{max-width:600px}
   #hero p,.panel p{text-shadow:0 1px 12px rgba(0,0,0,.8)}
@@ -198,11 +208,26 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   /* skills */
   #skills{align-items:flex-end;min-height:120vh}
   .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .skill{border-radius:18px;padding:22px}
+  /* each service is a clip on a timeline: coloured label bar, a drawing of the edit, a playhead that scrubs on hover. Track colours: blue = video, green = audio, orange = FX */
+  .skill{--c:#3d7bff;--bar:#1d4fc4;position:relative;background:#101116;border:1px solid #2b2d38;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s}
+  .skill.a{--c:#2bd46b;--bar:#17693b}.skill.fx{--c:#ff7a1a;--bar:#9c460c}
   .skill:hover{transform:translateY(-6px)}
-  .skill .n{color:var(--accent)}
-  .skill h3{font-size:28px;margin:30px 0 6px}
-  .skill p{color:var(--muted);font-size:13px}
+  .skill::after,.tool::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;
+    background:conic-gradient(from var(--ang),#f4f6fb,#3d7bff 16%,#c9d1e2 32%,#2a66f2 50%,#f4f6fb 66%,#6a9aff 82%,#f4f6fb);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .skill:hover::after,.tool:hover::after{opacity:1;animation:edgeRun 2.6s linear infinite}
+  .skill .n{display:block;background:var(--bar);color:#fff;font-size:11px;letter-spacing:.02em;text-transform:none;padding:8px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .skill .cut{position:relative;aspect-ratio:280/84;background:#0b0c10;border-bottom:1px solid #2b2d38;overflow:hidden}
+  .skill .cut svg{display:block;width:100%;height:100%}
+  .skill .cut i{position:absolute;inset:0;transform:translateX(26px);transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+  .skill .cut i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#fff}
+  .skill .cut i::after{content:"";position:absolute;left:-4px;top:0;border:5px solid transparent;border-top:7px solid #fff;border-bottom:0}
+  .skill:hover .cut i{transform:translateX(calc(100% - 26px))}
+  /* AI card: the prompt cursor blinks, the noise flickers while the shot is being generated */
+  .cut .ca{animation:aiBlink 1.1s steps(2,jump-none) infinite}.cut .nz{animation:aiNoise .9s steps(3) infinite}.cut .sp{transform-box:fill-box;transform-origin:center;animation:aiSpark 2.4s ease-in-out infinite}.cut .sp+.sp{animation-delay:-1.2s}
+  @keyframes aiBlink{50%{opacity:0}}@keyframes aiNoise{50%{transform:translate(-6px,6.4px)}}@keyframes aiSpark{50%{transform:scale(.55) rotate(45deg)}}
+  .skill h3{font-size:28px;margin:18px 18px 6px}
+  .skill p{color:#b6b8c4;font-size:14px;line-height:1.5;margin:0 18px 20px}
 
   /* solid sections */
   .solid{background:linear-gradient(180deg,rgba(9,9,11,0) 0,rgba(9,9,11,.94) 140px,rgba(9,9,11,.94) calc(100% - 140px),rgba(9,9,11,0) 100%);display:block;padding:200px 0}
@@ -218,15 +243,16 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
   .sub-head{display:flex;justify-content:space-between;align-items:end;margin:80px 0 22px;gap:16px;flex-wrap:wrap}
   .sub-head h3{font-size:48px}
-  .tools-head{color:var(--muted);margin:34px 0 12px;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  .tools-head{display:inline-block;color:#e6e7ee;background:#101116;border:1px solid #2b2d38;border-radius:8px;padding:7px 12px;margin:30px 0 12px;letter-spacing:.04em;font-size:12px}
   .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .tool{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 14px}
-  .tool .ico{flex:none;width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center}
-  .tool .ico img{width:100%;height:100%;object-fit:contain;display:block}
-  .tool .ico-dark{background:#0d0d10;border:1px solid var(--line)}
-  .tool .ico-dark img{width:62%;height:62%}
+  /* software: solid tiles, the logo sits in its own colour block that opens on hover */
+  .tool{--b:#26262d;position:relative;display:flex;align-items:stretch;background:#101116;border:1px solid #2b2d38;border-radius:10px;overflow:hidden;min-height:68px;transition:border-color .25s}
+  .tool .ico{flex:none;width:68px;background:var(--b);display:grid;place-items:center;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  .tool .ico img{width:38px;height:38px;object-fit:contain;display:block}
+  .tool>div{padding:10px 16px;align-self:center}
+  .tool:hover .ico{width:88px}
   .tool h4{font-size:15px;font-weight:600;line-height:1.2}
-  .tool small{color:var(--muted);font-size:11px}
+  .tool small{color:#b6b8c4;font-size:12px;letter-spacing:.02em;text-transform:none}
   .vid-grid{display:grid;gap:18px}
   .vid-grid.three{grid-template-columns:repeat(3,1fr)}
   .vid-grid.reels{grid-template-columns:repeat(4,1fr)}
@@ -371,18 +397,29 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
     .stat .txt,.tl-head .years span,.legend span,.work.reel .info small{font-size:11px}
     #contact .mono a{display:inline-block;padding:12px 4px}
     .btn-ghost{background-color:rgba(9,9,11,.45)}
-    .panel,.skill,.tool,.stat,.work,.poster,.logo-card{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+    .panel,.stat,.work,.poster,.logo-card{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
     #skills .label,#skills h2,.tools-head{text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
     #skills h2,#skills .label{position:relative}
     #skills>.wrap{position:relative}
     #skills>.wrap::before{content:"";position:absolute;left:0;right:0;top:-40px;height:220px;background:linear-gradient(180deg,rgba(9,9,11,.9),rgba(9,9,11,.55) 60%,transparent);pointer-events:none;z-index:-1}
-    .tools-head{display:inline-block;padding:6px 10px;border-radius:8px;background:rgba(9,9,11,.75)}
-    .tool{padding:10px 12px}
+    .tool{min-height:60px}.tool .ico,.tool:hover .ico{width:54px}.tool .ico img{width:30px;height:30px}.tool>div{padding:8px 10px}
+    .skill .n{font-size:10px;padding:7px 10px}.skill h3{margin:14px 12px 6px}.skill p{margin:0 12px 16px}
     .tool h4{font-size:14px}
     .job h3 em{display:block;margin:4px 0 0}
     #loader .bot span:last-child{display:none}
   }
-  @media (prefers-reduced-motion:reduce){.panel::after,.skill::after,.tool::after,.stat::after,.work::after,.poster::after,.logo-card::after{animation:none!important}.btn-ghost{transition:none}html{scroll-behavior:auto}.js .reveal{transition:none;opacity:1;transform:none}.rec,.scroll-cue i{animation:none}.skill,.btn,.work .thumb,.poster img{transition:none}}
+  /* touch screens have no hover: the playhead runs when the card is on screen, and buttons answer to the press */
+  @media (hover:none){.skill.on .cut i{transform:translateX(calc(100% - 26px))}.btn-ghost:active{background:#2a66f2;color:#fff}.btn-ghost:active::after{background:#fff;animation:none}}
+  @media (max-width:560px){
+    .stat .txt,.panel .when,.tl-head .years span,.legend span,.skill .n,#contact .mail-hint,.hint-copy,.work.reel .info small,#hero .tag{font-size:12px!important;letter-spacing:.04em}
+    .panel{padding:22px 18px}.legend{display:flex;flex-wrap:wrap;gap:6px 14px}.stat .txt{letter-spacing:.02em}
+    .job h3{font-size:30px}.job h3 em{font-size:14px}.chip{font-size:13px;padding:7px 12px}
+    .tool h4{font-size:15px}.skill p{font-size:15px}
+    #contact .socials{display:flex;flex-wrap:nowrap;gap:8px}#contact .socials .btn{flex:1 1 0;padding:14px 6px;text-align:center}
+    .btn{-webkit-tap-highlight-color:transparent}
+  }
+  @media (max-height:480px) and (orientation:landscape){section{padding:84px 0 70px}#hero{padding-top:76px}#hero h1{font-size:64px;line-height:.92}#hero p{max-width:46vw;font-size:14px}.scroll-cue{display:none}}
+  @media (prefers-reduced-motion:reduce){.cut *,.skill:hover::after,.tool:hover::after{animation:none!important}.panel::after,.skill::after,.tool::after,.stat::after,.work::after,.poster::after,.logo-card::after,.btn::after{animation:none!important}.btn-ghost{transition:none}html{scroll-behavior:auto}.js .reveal{transition:none;opacity:1;transform:none}.rec,.scroll-cue i{animation:none}.skill,.btn,.work .thumb,.poster img{transition:none}}
 </style>
 </head>
 <body class="loading">
@@ -485,19 +522,19 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
     <div class="wrap">
       <h2 data-split>What I Do</h2>
       <div class="skills">
-        <div class="skill reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><h3>YouTube Editing</h3><p>Long-form edits with tight pacing and a clear story, cut so viewers stay till the end.</p></div>
-        <div class="skill reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><h3>Reels &amp; Shorts</h3><p>Vertical edits that hook in the first second, with punchy captions, beat-synced cuts and sound design.</p></div>
-        <div class="skill reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><h3>Podcast Editing</h3><p>Multi-cam podcast edits with clean audio, plus short clips ready to post on every platform.</p></div>
-        <div class="skill reveal"><span class="n mono">Higgsfield · Claude · ChatGPT</span><h3>AI Video Ads</h3><p>Ad films and consistent AI characters, from script to final cut, made with the latest AI video tools.</p></div>
+        <div class="skill reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><div class="cut" aria-hidden="true"><svg viewBox="0 0 280 84" preserveAspectRatio="xMidYMid slice"><rect x="8" y="14" width="58" height="26" rx="3" fill="var(--c)" opacity="0.95"/><rect x="69" y="14" width="34" height="26" rx="3" fill="var(--c)" opacity="0.55"/><rect x="106" y="14" width="72" height="26" rx="3" fill="var(--c)" opacity="0.95"/><rect x="181" y="14" width="24" height="26" rx="3" fill="var(--c)" opacity="0.55"/><rect x="208" y="14" width="64" height="26" rx="3" fill="var(--c)" opacity="0.95"/><rect x="8" y="46" width="95" height="10" rx="3" fill="var(--c)" opacity="0.35"/><rect x="106" y="46" width="99" height="10" rx="3" fill="var(--c)" opacity="0.35"/><rect x="208" y="46" width="64" height="10" rx="3" fill="var(--c)" opacity="0.35"/><rect x="30" y="62" width="40" height="8" rx="3" fill="var(--c)" opacity="0.2"/><rect x="120" y="62" width="86" height="8" rx="3" fill="var(--c)" opacity="0.2"/></svg><i></i></div><h3>YouTube Editing</h3><p>Long-form edits with tight pacing and a clear story, cut so viewers stay till the end.</p></div>
+        <div class="skill reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><div class="cut" aria-hidden="true"><svg viewBox="0 0 280 84" preserveAspectRatio="xMidYMid slice"><rect x="8" y="12" width="34" height="60" rx="5" fill="var(--c)" opacity="0.3"/><rect x="46" y="12" width="34" height="60" rx="5" fill="var(--c)" opacity="0.55"/><rect x="84" y="12" width="34" height="60" rx="5" fill="var(--c)" opacity="1"/><rect x="122" y="12" width="34" height="60" rx="5" fill="var(--c)" opacity="0.55"/><rect x="160" y="12" width="34" height="60" rx="5" fill="var(--c)" opacity="0.3"/><rect x="198" y="12" width="34" height="60" rx="5" fill="var(--c)" opacity="0.45"/><rect x="236" y="12" width="34" height="60" rx="5" fill="var(--c)" opacity="0.25"/><path d="M96 34v16l13-8z" fill="#fff"/></svg><i></i></div><h3>Reels &amp; Shorts</h3><p>Vertical edits that hook in the first second, with punchy captions, beat-synced cuts and sound design.</p></div>
+        <div class="skill a reveal"><span class="n mono">Premiere Pro &amp; After Effects</span><div class="cut" aria-hidden="true"><svg viewBox="0 0 280 84" preserveAspectRatio="xMidYMid slice"><rect x="8" y="21.8" width="3" height="8.5" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="13" y="17.5" width="3" height="17.1" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="18" y="22.4" width="3" height="7.1" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="23" y="19.6" width="3" height="12.8" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="28" y="18.4" width="3" height="15.2" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="33" y="24.0" width="3" height="4.1" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="38" y="22.7" width="3" height="6.7" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="43" y="15.4" width="3" height="21.2" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="48" y="18.5" width="3" height="14.9" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="53" y="23.3" width="3" height="5.4" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="58" y="22.1" width="3" height="7.9" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="63" y="23.3" width="3" height="5.4" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="68" y="23.7" width="3" height="4.6" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="73" y="23.3" width="3" height="5.5" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="78" y="23.6" width="3" height="4.8" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="83" y="23.5" width="3" height="4.9" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="88" y="23.7" width="3" height="4.5" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="93" y="22.2" width="3" height="7.6" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="98" y="21.0" width="3" height="9.9" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="103" y="22.9" width="3" height="6.2" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="108" y="16.6" width="3" height="18.8" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="113" y="19.3" width="3" height="13.4" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="118" y="23.9" width="3" height="4.2" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="123" y="20.9" width="3" height="10.2" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="128" y="15.1" width="3" height="21.8" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="133" y="21.6" width="3" height="8.9" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="138" y="21.2" width="3" height="9.7" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="143" y="20.2" width="3" height="11.5" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="148" y="23.7" width="3" height="4.6" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="153" y="23.4" width="3" height="5.1" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="158" y="20.6" width="3" height="10.8" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="163" y="22.3" width="3" height="7.3" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="168" y="24.0" width="3" height="4.1" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="173" y="23.7" width="3" height="4.5" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="178" y="23.3" width="3" height="5.5" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="183" y="23.3" width="3" height="5.4" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="188" y="21.4" width="3" height="9.2" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="193" y="16.5" width="3" height="19.0" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="198" y="21.7" width="3" height="8.6" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="203" y="23.7" width="3" height="4.6" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="208" y="20.1" width="3" height="11.9" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="213" y="18.1" width="3" height="15.8" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="218" y="22.9" width="3" height="6.2" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="223" y="17.1" width="3" height="17.8" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="228" y="19.5" width="3" height="13.0" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="233" y="24.0" width="3" height="4.0" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="238" y="22.0" width="3" height="8.1" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="243" y="18.2" width="3" height="15.7" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="248" y="22.3" width="3" height="7.3" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="253" y="23.4" width="3" height="5.2" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="258" y="23.5" width="3" height="5.0" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="263" y="23.9" width="3" height="4.1" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="268" y="23.8" width="3" height="4.4" rx="1.5" fill="var(--c)" opacity="0.95"/><rect x="8" y="49.2" width="3" height="19.5" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="13" y="56.0" width="3" height="6.0" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="18" y="56.8" width="3" height="4.5" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="23" y="50.7" width="3" height="16.6" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="28" y="52.8" width="3" height="12.5" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="33" y="55.2" width="3" height="7.7" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="38" y="50.2" width="3" height="17.5" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="43" y="55.1" width="3" height="7.8" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="48" y="56.8" width="3" height="4.3" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="53" y="54.2" width="3" height="9.7" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="58" y="53.4" width="3" height="11.2" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="63" y="56.6" width="3" height="4.8" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="68" y="56.9" width="3" height="4.3" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="73" y="56.8" width="3" height="4.5" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="78" y="56.6" width="3" height="4.9" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="83" y="56.1" width="3" height="5.8" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="88" y="50.8" width="3" height="16.3" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="93" y="52.6" width="3" height="12.9" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="98" y="56.5" width="3" height="5.0" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="103" y="56.9" width="3" height="4.3" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="108" y="52.4" width="3" height="13.2" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="113" y="55.7" width="3" height="6.7" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="118" y="51.4" width="3" height="15.2" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="123" y="48.4" width="3" height="21.2" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="128" y="55.8" width="3" height="6.4" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="133" y="56.6" width="3" height="4.7" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="138" y="52.1" width="3" height="13.9" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="143" y="53.6" width="3" height="10.8" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="148" y="56.4" width="3" height="5.2" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="153" y="55.1" width="3" height="7.8" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="158" y="56.7" width="3" height="4.5" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="163" y="57.0" width="3" height="4.0" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="168" y="56.0" width="3" height="6.1" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="173" y="53.1" width="3" height="11.9" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="178" y="55.6" width="3" height="6.7" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="183" y="55.6" width="3" height="6.9" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="188" y="56.2" width="3" height="5.6" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="193" y="54.9" width="3" height="8.1" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="198" y="55.7" width="3" height="6.6" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="203" y="47.5" width="3" height="22.9" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="208" y="50.0" width="3" height="18.0" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="213" y="56.5" width="3" height="5.0" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="218" y="56.5" width="3" height="4.9" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="223" y="51.8" width="3" height="14.4" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="228" y="55.4" width="3" height="7.2" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="233" y="54.2" width="3" height="9.6" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="238" y="52.6" width="3" height="12.8" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="243" y="56.5" width="3" height="5.1" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="248" y="56.9" width="3" height="4.2" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="253" y="56.7" width="3" height="4.5" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="258" y="56.0" width="3" height="5.9" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="263" y="56.7" width="3" height="4.6" rx="1.5" fill="var(--c)" opacity="0.45"/><rect x="268" y="54.7" width="3" height="8.7" rx="1.5" fill="var(--c)" opacity="0.45"/></svg><i></i></div><h3>Podcast Editing</h3><p>Multi-cam podcast edits with clean audio, plus short clips ready to post on every platform.</p></div>
+        <div class="skill fx reveal"><span class="n mono">Higgsfield · Claude · ChatGPT</span><div class="cut" aria-hidden="true"><svg viewBox="0 0 280 84" preserveAspectRatio="xMidYMid slice"><rect x="8" y="8" width="214" height="23" rx="11.5" fill="#1b1c23" stroke="var(--c)" stroke-opacity=".7"/><text x="20" y="23.5" fill="#fff" font-family="Mono,monospace" font-size="11">ad film, one hero shot</text><rect class="ca" x="169" y="13" width="1.8" height="13" fill="var(--c)"/><path class="sp" d="M243 9q1.8 8.2 10 10q-8.2 1.8 -10 10q-1.8 -8.2 -10 -10q8.2 -1.8 10 -10z" fill="#fff"/><path class="sp" d="M262 6.5q1.0 4.5 5.5 5.5q-4.5 1.0 -5.5 5.5q-1.0 -4.5 -5.5 -5.5q4.5 -1.0 5.5 -5.5z" fill="#fff"/><svg x="8" y="38" width="60" height="38"><rect width="60" height="38" rx="4" fill="#1a1410"/><g class="nz" fill="#ffb27a"><rect x="0" y="0.0" width="6" height="6.4" opacity="0.25"/><rect x="0" y="6.4" width="6" height="6.4" opacity="0.7"/><rect x="0" y="12.8" width="6" height="6.4" opacity="0.12"/><rect x="0" y="19.2" width="6" height="6.4" opacity="0.7"/><rect x="0" y="25.6" width="6" height="6.4" opacity="0.25"/><rect x="0" y="32.0" width="6" height="6.4" opacity="0.7"/><rect x="6" y="0.0" width="6" height="6.4" opacity="0.7"/><rect x="6" y="6.4" width="6" height="6.4" opacity="0.25"/><rect x="6" y="12.8" width="6" height="6.4" opacity="0.25"/><rect x="6" y="25.6" width="6" height="6.4" opacity="0.12"/><rect x="6" y="32.0" width="6" height="6.4" opacity="0.12"/><rect x="12" y="0.0" width="6" height="6.4" opacity="0.12"/><rect x="12" y="6.4" width="6" height="6.4" opacity="0.12"/><rect x="12" y="19.2" width="6" height="6.4" opacity="0.7"/><rect x="12" y="25.6" width="6" height="6.4" opacity="0.7"/><rect x="12" y="32.0" width="6" height="6.4" opacity="0.7"/><rect x="18" y="6.4" width="6" height="6.4" opacity="0.45"/><rect x="18" y="12.8" width="6" height="6.4" opacity="0.25"/><rect x="18" y="19.2" width="6" height="6.4" opacity="0.45"/><rect x="18" y="32.0" width="6" height="6.4" opacity="0.45"/><rect x="24" y="0.0" width="6" height="6.4" opacity="0.7"/><rect x="24" y="6.4" width="6" height="6.4" opacity="0.7"/><rect x="24" y="12.8" width="6" height="6.4" opacity="0.45"/><rect x="24" y="19.2" width="6" height="6.4" opacity="0.12"/><rect x="30" y="0.0" width="6" height="6.4" opacity="0.25"/><rect x="30" y="6.4" width="6" height="6.4" opacity="0.45"/><rect x="30" y="25.6" width="6" height="6.4" opacity="0.25"/><rect x="30" y="32.0" width="6" height="6.4" opacity="0.45"/><rect x="36" y="0.0" width="6" height="6.4" opacity="0.12"/><rect x="36" y="6.4" width="6" height="6.4" opacity="0.7"/><rect x="36" y="12.8" width="6" height="6.4" opacity="0.12"/><rect x="36" y="19.2" width="6" height="6.4" opacity="0.25"/><rect x="36" y="25.6" width="6" height="6.4" opacity="0.7"/><rect x="42" y="6.4" width="6" height="6.4" opacity="0.12"/><rect x="42" y="12.8" width="6" height="6.4" opacity="0.45"/><rect x="42" y="19.2" width="6" height="6.4" opacity="0.45"/><rect x="42" y="25.6" width="6" height="6.4" opacity="0.12"/><rect x="42" y="32.0" width="6" height="6.4" opacity="0.12"/><rect x="48" y="0.0" width="6" height="6.4" opacity="0.12"/><rect x="48" y="19.2" width="6" height="6.4" opacity="0.45"/><rect x="48" y="25.6" width="6" height="6.4" opacity="0.12"/><rect x="54" y="0.0" width="6" height="6.4" opacity="0.45"/><rect x="54" y="19.2" width="6" height="6.4" opacity="0.7"/><rect x="54" y="32.0" width="6" height="6.4" opacity="0.12"/></g></svg><svg x="76" y="38" width="60" height="38"><rect width="60" height="38" rx="4" fill="#2a1a0f"/><g opacity="0.4" fill="var(--c)"><circle cx="30" cy="16" r="7.5"/><path d="M14 38c0-9 7-13 16-13s16 4 16 13z"/></g><g class="nz" fill="#ffb27a"><rect x="0" y="12.8" width="6" height="6.4" opacity="0.7"/><rect x="6" y="0.0" width="6" height="6.4" opacity="0.45"/><rect x="6" y="6.4" width="6" height="6.4" opacity="0.45"/><rect x="6" y="12.8" width="6" height="6.4" opacity="0.7"/><rect x="6" y="25.6" width="6" height="6.4" opacity="0.7"/><rect x="12" y="6.4" width="6" height="6.4" opacity="0.45"/><rect x="12" y="12.8" width="6" height="6.4" opacity="0.45"/><rect x="12" y="25.6" width="6" height="6.4" opacity="0.7"/><rect x="12" y="32.0" width="6" height="6.4" opacity="0.12"/><rect x="18" y="6.4" width="6" height="6.4" opacity="0.45"/><rect x="18" y="12.8" width="6" height="6.4" opacity="0.7"/><rect x="18" y="19.2" width="6" height="6.4" opacity="0.45"/><rect x="18" y="25.6" width="6" height="6.4" opacity="0.25"/><rect x="18" y="32.0" width="6" height="6.4" opacity="0.45"/><rect x="24" y="6.4" width="6" height="6.4" opacity="0.7"/><rect x="24" y="12.8" width="6" height="6.4" opacity="0.12"/><rect x="24" y="32.0" width="6" height="6.4" opacity="0.25"/><rect x="30" y="6.4" width="6" height="6.4" opacity="0.45"/><rect x="30" y="12.8" width="6" height="6.4" opacity="0.7"/><rect x="30" y="25.6" width="6" height="6.4" opacity="0.45"/><rect x="36" y="6.4" width="6" height="6.4" opacity="0.25"/><rect x="36" y="12.8" width="6" height="6.4" opacity="0.25"/><rect x="36" y="25.6" width="6" height="6.4" opacity="0.25"/><rect x="42" y="0.0" width="6" height="6.4" opacity="0.25"/><rect x="42" y="6.4" width="6" height="6.4" opacity="0.25"/><rect x="42" y="19.2" width="6" height="6.4" opacity="0.12"/><rect x="42" y="32.0" width="6" height="6.4" opacity="0.25"/><rect x="48" y="0.0" width="6" height="6.4" opacity="0.45"/><rect x="48" y="6.4" width="6" height="6.4" opacity="0.7"/><rect x="48" y="12.8" width="6" height="6.4" opacity="0.7"/><rect x="48" y="19.2" width="6" height="6.4" opacity="0.7"/><rect x="48" y="25.6" width="6" height="6.4" opacity="0.12"/><rect x="48" y="32.0" width="6" height="6.4" opacity="0.7"/><rect x="54" y="19.2" width="6" height="6.4" opacity="0.7"/></g></svg><svg x="144" y="38" width="60" height="38"><rect width="60" height="38" rx="4" fill="#4a260d"/><g opacity="0.75" fill="var(--c)"><circle cx="30" cy="16" r="7.5"/><path d="M14 38c0-9 7-13 16-13s16 4 16 13z"/></g><g class="nz" fill="#ffb27a"><rect x="0" y="19.2" width="6" height="6.4" opacity="0.12"/><rect x="6" y="0.0" width="6" height="6.4" opacity="0.25"/><rect x="6" y="6.4" width="6" height="6.4" opacity="0.25"/><rect x="6" y="32.0" width="6" height="6.4" opacity="0.12"/><rect x="12" y="0.0" width="6" height="6.4" opacity="0.45"/><rect x="12" y="6.4" width="6" height="6.4" opacity="0.12"/><rect x="18" y="6.4" width="6" height="6.4" opacity="0.7"/><rect x="18" y="19.2" width="6" height="6.4" opacity="0.25"/><rect x="18" y="25.6" width="6" height="6.4" opacity="0.12"/><rect x="18" y="32.0" width="6" height="6.4" opacity="0.45"/><rect x="24" y="19.2" width="6" height="6.4" opacity="0.7"/><rect x="24" y="25.6" width="6" height="6.4" opacity="0.45"/><rect x="24" y="32.0" width="6" height="6.4" opacity="0.7"/><rect x="30" y="0.0" width="6" height="6.4" opacity="0.45"/><rect x="30" y="12.8" width="6" height="6.4" opacity="0.12"/><rect x="30" y="25.6" width="6" height="6.4" opacity="0.12"/><rect x="30" y="32.0" width="6" height="6.4" opacity="0.12"/><rect x="36" y="6.4" width="6" height="6.4" opacity="0.7"/><rect x="42" y="12.8" width="6" height="6.4" opacity="0.45"/><rect x="42" y="25.6" width="6" height="6.4" opacity="0.12"/><rect x="48" y="6.4" width="6" height="6.4" opacity="0.25"/><rect x="48" y="12.8" width="6" height="6.4" opacity="0.7"/></g></svg><svg x="212" y="38" width="60" height="38"><rect width="60" height="38" rx="4" fill="#ff7a1a"/><g opacity="1" fill="#101116"><circle cx="30" cy="16" r="7.5"/><path d="M14 38c0-9 7-13 16-13s16 4 16 13z"/></g><path d="M26 13v12l10-6z" fill="#fff"/></svg></svg><i></i></div><h3>AI Video Ads</h3><p>Ad films and consistent AI characters, from script to final cut, made with the latest AI video tools.</p></div>
       </div>
       <div class="tools-head mono reveal">Software I cut with</div>
       <div class="tools">
-        <div class="tool reveal"><span class="ico"><img src="img/icons/premiere-pro.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Premiere Pro</h4><small class="mono">Edit</small></div></div>
-        <div class="tool reveal"><span class="ico"><img src="img/icons/after-effects.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>After Effects</h4><small class="mono">Motion</small></div></div>
-        <div class="tool reveal"><span class="ico"><img src="img/icons/photoshop.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Photoshop</h4><small class="mono">Design</small></div></div>
-        <div class="tool reveal"><span class="ico"><img src="img/icons/higgsfield.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Higgsfield</h4><small class="mono">AI video</small></div></div>
-        <div class="tool reveal"><span class="ico"><img src="img/icons/claude.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Claude</h4><small class="mono">Scripts</small></div></div>
-        <div class="tool reveal"><span class="ico" class="ico-dark"><img src="img/icons/chatgpt.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>ChatGPT</h4><small class="mono">Scripts</small></div></div>
+        <div class="tool reveal" style="--b:#00005b;--e:#9999ff"><span class="ico"><img src="img/icons/premiere-pro.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Premiere Pro</h4><small class="mono">Edit</small></div></div>
+        <div class="tool reveal" style="--b:#00005b;--e:#9999ff"><span class="ico"><img src="img/icons/after-effects.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>After Effects</h4><small class="mono">Motion</small></div></div>
+        <div class="tool reveal" style="--b:#001e36;--e:#31a8ff"><span class="ico"><img src="img/icons/photoshop.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Photoshop</h4><small class="mono">Design</small></div></div>
+        <div class="tool reveal" style="--b:#d1fe17"><span class="ico"><img src="img/icons/higgsfield.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Higgsfield</h4><small class="mono">AI video</small></div></div>
+        <div class="tool reveal" style="--b:#d77655"><span class="ico"><img src="img/icons/claude.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>Claude</h4><small class="mono">Scripts</small></div></div>
+        <div class="tool reveal" style="--b:#1d1d22;--e:#ffffff"><span class="ico"><img src="img/icons/chatgpt.svg" alt="" width="40" height="40" loading="lazy"></span><div><h4>ChatGPT</h4><small class="mono">Scripts</small></div></div>
       </div>
     </div>
   </section>
@@ -505,13 +542,13 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   <!-- 04 WORK -->
   <section id="work" class="solid" data-name="Work">
     <div class="wrap">
-      <h2 data-split>Selected Work</h2>
+      <h2 data-split>Selected <span class="accent">Work</span></h2>
       <div class="sub-head reveal"><h3>AI Ads</h3><a href="https://www.youtube.com/playlist?list=PLWZcO-B0X4YE" target="_blank" rel="noopener" class="btn btn-ghost">Full playlist →</a></div>
       <div class="vid-grid reels">
-        <a class="work vid reel reveal" data-yt="_7Zm1iV3RSA" href="https://youtube.com/shorts/_7Zm1iV3RSA" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#c8ff3d44,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 01</small><h3>AI Ad 01</h3></div></a>
-        <a class="work vid reel reveal" data-yt="DX3t32YzZR4" href="https://youtube.com/shorts/DX3t32YzZR4" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#3d7bff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 02</small><h3>AI Ad 02</h3></div></a>
-        <a class="work vid reel reveal" data-yt="d4TrhoXXi0M" href="https://youtube.com/shorts/d4TrhoXXi0M" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#8a5cff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 03</small><h3>AI Ad 03</h3></div></a>
-        <a class="work vid reel reveal" data-yt="02AxEMKbBrw" href="https://youtube.com/shorts/02AxEMKbBrw" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#ff7a1a55,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 04</small><h3>AI Ad 04</h3></div></a>
+        <a class="work vid reel reveal" data-yt="_7Zm1iV3RSA" data-thumb="oar2" href="https://youtube.com/shorts/_7Zm1iV3RSA" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#c8ff3d44,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 01</small><h3>AI Ad 01</h3></div></a>
+        <a class="work vid reel reveal" data-yt="DX3t32YzZR4" data-thumb="oar3" href="https://youtube.com/shorts/DX3t32YzZR4" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#3d7bff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 02</small><h3>AI Ad 02</h3></div></a>
+        <a class="work vid reel reveal" data-yt="d4TrhoXXi0M" data-thumb="oar1" href="https://youtube.com/shorts/d4TrhoXXi0M" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#8a5cff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 03</small><h3>AI Ad 03</h3></div></a>
+        <a class="work vid reel reveal" data-yt="02AxEMKbBrw" data-thumb="oardefault" href="https://youtube.com/shorts/02AxEMKbBrw" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#ff7a1a55,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">AI Ad · 04</small><h3>AI Ad 04</h3></div></a>
       </div>
 
       <div class="sub-head reveal"><h3>Event</h3></div>
@@ -524,12 +561,12 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
         <a class="work vid reveal" data-yt="odQB4rjtPzg" href="https://youtu.be/odQB4rjtPzg" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(140deg,#2bd46b,#09090b)"></div><div class="play"></div><div class="info"><small class="mono">Showreel · 03</small><h3>Anchor Showreel</h3></div></a>
       </div>
 
-      <div class="sub-head reveal"><h3>Reels</h3></div>
+      <div class="sub-head reveal"><h3>Reels</h3><a href="https://www.youtube.com/playlist?list=PLUFkVIlHnieDiVQs02kydCdGLKSlXqUxK" target="_blank" rel="noopener" class="btn btn-ghost">Full playlist →</a></div>
       <div class="vid-grid reels">
-        <a class="work vid reel reveal" data-yt="dsh1T6JuaFA" href="https://youtube.com/shorts/dsh1T6JuaFA" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#3d7bff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 01</small><h3>Reel 01</h3></div></a>
-        <a class="work vid reel reveal" data-yt="s-Yj4gd66KY" href="https://youtube.com/shorts/s-Yj4gd66KY" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#ff4fa366,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 02</small><h3>Reel 02</h3></div></a>
-        <a class="work vid reel reveal" data-yt="ryEVvh67tjM" href="https://youtube.com/shorts/ryEVvh67tjM" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#8a5cff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 03</small><h3>Reel 03</h3></div></a>
-        <a class="work vid reel reveal" data-yt="JG68v6Dq7as" href="https://youtube.com/shorts/JG68v6Dq7as" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#2bd46b55,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 04</small><h3>Reel 04</h3></div></a>
+        <a class="work vid reel reveal" data-yt="dsh1T6JuaFA" data-thumb="oar3" href="https://youtube.com/shorts/dsh1T6JuaFA" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#3d7bff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 01</small><h3>Reel 01</h3></div></a>
+        <a class="work vid reel reveal" data-yt="s-Yj4gd66KY" data-thumb="oardefault" href="https://youtube.com/shorts/s-Yj4gd66KY" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#ff4fa366,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 02</small><h3>Reel 02</h3></div></a>
+        <a class="work vid reel reveal" data-yt="ryEVvh67tjM" data-thumb="maxresdefault" data-fit="wide" href="https://youtube.com/shorts/ryEVvh67tjM" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(170deg,#8a5cff66,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 03</small><h3>Reel 03</h3></div></a>
+        <a class="work vid reel reveal" data-yt="JG68v6Dq7as" data-thumb="oardefault" href="https://youtube.com/shorts/JG68v6Dq7as" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(190deg,#2bd46b55,#09090b 85%)"></div><div class="play"></div><div class="info"><small class="mono">Reel · 04</small><h3>Reel 04</h3></div></a>
       </div>
 
       <div class="sub-head reveal"><h3>Posters</h3><a href="https://www.behance.net/_jatinsingh" target="_blank" rel="noopener" class="btn btn-ghost">More on Behance →</a></div>
@@ -595,7 +632,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="lib/meshopt_decoder.js"></script>
-<script src="lib/RoomEnvironment.js"></script>
+<script src="lib/fx.js"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/SplitText.min.js"></script>
@@ -617,16 +654,25 @@ if (HAS_GSAP) {
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const EASE = 'expo.out';
-    // headings: each line rises out of a mask (the editor's "cut in"), words staggered
+    // plays once, when the element is really on screen for the first time. Positions are watched live, so images that load late can't make it play too early
+    const onView = (el, make, at = 18) => { let a = null, seen = false; const get = () => a || (a = make());
+      const o = new IntersectionObserver(es => { if (seen || !es.some(e => e.isIntersecting)) return; seen = true; o.disconnect(); get().restart(true); }, { rootMargin: `0px 0px -${at}% 0px` }); o.observe(el);
+      get().pause(0); return { reset() { a = null; const g = get(); seen ? g.pause().progress(1) : g.pause(0); } }; };
+    // headings: each line rises out of a mask (the editor's "cut in"), words staggered. Inside a box they wait for the box to arrive
     $$('[data-split]').forEach(h => {
-      if (!window.SplitText) return;
-      SplitText.create(h, { type: 'lines,words', mask: 'lines', aria: 'auto', autoSplit: true,
-        onSplit: self => gsap.from(self.words, { yPercent: 115, rotate: 4, duration: 1.1, ease: EASE, stagger: .05,
-          scrollTrigger: { trigger: h, start: 'top 85%', once: true } }) });
+      if (!window.SplitText) return; let view, words; const wait = h.closest('.panel') ? .3 : .05;
+      SplitText.create(h, { type: 'lines,words', mask: 'lines', aria: 'auto', autoSplit: true, onSplit: self => { words = self.words;
+        const make = () => gsap.fromTo(words, { yPercent: 115, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1.1, ease: EASE, stagger: .07, delay: wait, paused: true });
+        if (view) view.reset(); else view = onView(h, make); } });
     });
+    if (matchMedia('(hover:none)').matches) { const o = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '-30% 0px -25% 0px' }); $$('.skill').forEach(e => o.observe(e)); }
+    // paragraphs inside boxes come up line by line after the heading
+    $$('.panel p, #contact p').forEach(p => { if (!window.SplitText) return; let view, lines; SplitText.create(p, { type: 'lines', mask: 'lines', aria: 'auto', autoSplit: true, onSplit: self => { lines = self.lines;
+      const make = () => gsap.fromTo(lines, { yPercent: 105 }, { yPercent: 0, duration: .9, ease: EASE, stagger: .07, delay: .35, paused: true }); if (view) view.reset(); else view = onView(p, make, 10); } }); });
     // panels, cards and tiles: batch reveal (blur + rise), clips wipe open
     gsap.set('.reveal', { autoAlpha: 0, y: 40 });
-    const show = els => gsap.to(els, { autoAlpha: 1, y: 0, duration: 1, ease: EASE, stagger: .08, overwrite: true });
+    const show = els => { gsap.to(els, { autoAlpha: 1, y: 0, duration: 1, ease: EASE, stagger: .08, overwrite: true });
+      const clips = els.filter(e => e.matches('.skill,.tool')); if (clips.length) gsap.fromTo(clips, { clipPath: 'inset(0% 100% 0% 0% round 10px)' }, { clipPath: 'inset(0% 0% 0% 0% round 10px)', duration: 1.1, ease: 'expo.inOut', stagger: .09, clearProps: 'clipPath' }); };   // toolkit boxes wipe open like clips laid on a track
     // reveal: IntersectionObserver (no layout reads while scrolling) + one sweep when scrolling stops, for content jumped past
     let pending = new Set($$('.reveal'));
     const reveal = els => { els = els.filter(e => pending.has(e)); if (!els.length) return; els.forEach(e => pending.delete(e)); show(els); };
@@ -635,15 +681,16 @@ if (HAS_GSAP) {
     let sweepT; const sweep = () => { if (!pending.size) return; const lim = innerHeight * .88; reveal([...pending].filter(e => e.getBoundingClientRect().top < lim)); };
     addEventListener('scroll', () => { clearTimeout(sweepT); sweepT = setTimeout(sweep, 160); }, { passive: true }); addEventListener('loader:done', sweep);
     // video cards: the play button and title arrive after the card, like a clip snapping onto the track
-    gsap.utils.toArray('.vid').forEach(v => gsap.from(v.querySelectorAll('.play, .info'), { autoAlpha: 0, y: 14, scale: .92, duration: .7, ease: 'back.out(2)', stagger: .08,
-      scrollTrigger: { trigger: v, start: 'top 85%', once: true } }));
+    gsap.utils.toArray('.vid').forEach(v => onView(v, () => gsap.fromTo(v.querySelectorAll('.play, .info'), { autoAlpha: 0, y: 14, scale: .92 }, { autoAlpha: 1, y: 0, scale: 1, duration: .7, ease: 'back.out(2)', stagger: .08, delay: .15, paused: true }), 15));
     // experience: each job's clip grows onto the track like a clip being laid on the timeline
-    gsap.utils.toArray('.clip-row i').forEach(c => gsap.from(c, { scaleX: 0, transformOrigin: 'left center', duration: 1.2, ease: EASE,
-      scrollTrigger: { trigger: c, start: 'top 90%', once: true } }));
-    gsap.utils.toArray('.job').forEach(j => gsap.from(j, { x: -24, autoAlpha: 0, duration: .9, ease: EASE, scrollTrigger: { trigger: j, start: 'top 90%', once: true } }));
+    gsap.utils.toArray('.job').forEach((j, i) => onView(j, () => gsap.timeline({ paused: true, delay: i ? 0 : .35 })
+      .fromTo(j.querySelectorAll('.when, h3'), { x: -26, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .8, ease: EASE, stagger: .08 })
+      .fromTo(j.querySelectorAll('.clip-row i'), { scaleX: 0 }, { scaleX: 1, transformOrigin: 'left center', duration: 1.2, ease: EASE }, .15)
+      .fromTo(j.querySelectorAll('.chip'), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'back.out(1.7)', stagger: .06 }, .35), 10));
+    $$('.stats').forEach(g => onView(g, () => gsap.fromTo(g.children, { y: 34, autoAlpha: 0, scale: .94 }, { y: 0, autoAlpha: 1, scale: 1, duration: .9, ease: EASE, stagger: .12, delay: .3, paused: true }), 6));
     // stats count up
     $$('.stat .num').forEach(n => { const node = n.firstChild, to = parseInt(node.textContent, 10), o = { v: 0 };
-      gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 90%', once: true }, onUpdate: () => node.textContent = Math.round(o.v) }); });
+      onView(n, () => gsap.fromTo(o, { v: 0 }, { v: to, duration: 1.6, ease: 'power3.out', delay: .3, paused: true, onUpdate: () => node.textContent = Math.round(o.v) }), 8); });
     // scroll progress rail
     gsap.to('#prog', { height: '100%', ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
 
@@ -665,6 +712,7 @@ if (HAS_GSAP) {
   });
   mm.add('(prefers-reduced-motion: reduce)', () => { gsap.set('.reveal, #hero .hero-text>*, #hero .cta .btn', { autoAlpha: 1, y: 0 }); });
   addEventListener('load', () => ScrollTrigger.refresh());
+  { let h = 0, t; new ResizeObserver(() => { const n = document.documentElement.scrollHeight; if (Math.abs(n - h) < 4) return; h = n; clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 200); }).observe(document.body); }   // page got longer: keep the progress rail right
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 } else {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
@@ -694,10 +742,13 @@ const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.a
     const id = card.dataset.yt;
     if (!id) { card.addEventListener('click', e => e.preventDefault()); return; }
     card.classList.remove('soon');
-    const th = card.querySelector('.thumb'), base = th.style.backgroundImage, setImg = u => th.style.backgroundImage = `linear-gradient(transparent 40%,rgba(0,0,0,.35)),url(${u}),` + base;
-    if (card.classList.contains('reel')) {   // shorts have a true 9:16 thumbnail; use it so the whole frame shows
-      const im = new Image(); im.onload = () => setImg(im.naturalHeight > im.naturalWidth ? im.src : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
-      im.onerror = () => setImg(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`); im.src = `https://i.ytimg.com/vi/${id}/oardefault.jpg`;
+    const th = card.querySelector('.thumb'), base = th.style.backgroundImage, setImg = u => { const wide = card.dataset.fit === 'wide';   // data-fit="wide": a 16:9 cover on a vertical card, scaled so its title is not cut off
+        th.style.backgroundImage = `linear-gradient(transparent 40%,rgba(0,0,0,.35)),url(${u}),` + (wide ? 'linear-gradient(90deg,#3a3e60,#54506a 45%,#86706f 78%,#9c7a71)' : base); if (wide) [['size', 'cover,176% auto,cover'], ['position', 'center,50% 38%,center'], ['repeat', 'no-repeat']].forEach(([k, v]) => th.style.setProperty('background-' + k, v, 'important')); };
+    if (card.classList.contains('reel')) {   // full-HD vertical frame (1080x1920). data-thumb picks the frame: oardefault = your own cover, oar1 / oar2 / oar3 = frames from the video
+      const tries = [card.dataset.thumb, 'oardefault', 'oar2', 'hq720', 'hqdefault'].filter((n, i, l) => n && l.indexOf(n) === i);
+      const next = () => { const n = tries.shift(); if (!n) return; const im = new Image(); im.onerror = next;
+        im.onload = () => im.naturalWidth > 200 || !tries.length ? setImg(im.src) : next(); im.src = `https://i.ytimg.com/vi/${id}/${n}.jpg`; };   // YouTube answers with a 120px stub when a size is missing
+      new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); next(); } }, { rootMargin: '900px' }).observe(card);   // HD files are bigger, so load them just before they scroll into view
     } else { const im = new Image(); im.onload = () => setImg(im.naturalWidth > 200 ? im.src : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);   // maxres is sharp 16:9; YouTube returns a 120px stub when it doesn't exist
       im.onerror = () => setImg(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`); im.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`; }
     card.addEventListener('click', e => { e.preventDefault(); open(id, card.querySelector('h3').textContent, card.classList.contains('reel'), card); });
@@ -717,10 +768,6 @@ new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('e
   b.addEventListener('click', () => set(!m.classList.contains('open')));
   m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false))); }
 
-// glass: track the pointer inside buttons/boxes so the highlight follows it
-$$('.btn-ghost,.panel,.skill,.tool,.stat').forEach(el => el.addEventListener('pointermove', e => {
-  const r = el.getBoundingClientRect(); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-}, { passive: true }));
 
 // email: on touch the button just opens the mail app; on desktop it copies (and says so only if it worked)
 { const touch = matchMedia('(pointer:coarse)').matches;
@@ -768,8 +815,9 @@ const smooth = x => x * x * (3 - 2 * x);
     loader.classList.add('go');   // needle slams the redline, rings fly out, then the page
     setTimeout(() => { loader.classList.add('done'); document.body.classList.remove('loading'); dispatchEvent(new Event('loader:done')); window.ScrollTrigger && ScrollTrigger.refresh(); }, RM ? 0 : 520); }
   setTimeout(() => { real = 100; ready = true; }, 12000);   // never hold the page longer than 12 s; the 3D keeps loading behind
-  (function tickLoad() { // smooth % counter
-    shown += (real - shown) * .12;
+  let tickAt = performance.now();
+  (function tickLoad() { // smooth % counter, timed by the clock so slow phones don't wait longer
+    { const now = performance.now(); shown += (real - shown) * (1 - Math.pow(.88, Math.min(60, (now - tickAt) / 16.7))); tickAt = now; }
     if (real >= 100 && shown > 99.4) shown = 100;
     { const pp = (finished ? 100 : shown) / 100, f = Math.round(pp * 8 * 25);
       loader.style.setProperty('--p', pp.toFixed(4));
@@ -784,7 +832,7 @@ const smooth = x => x * x * (3 - 2 * x);
   })();
 
   let renderer;
-  try { if (!window.THREE) throw 0; renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+  try { if (!window.THREE || !window.makeFX) throw 0; renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
   catch (e) { canvas.style.display = 'none'; real = 100; ready = true; return; }
 
   const mobile = () => innerWidth < 1000;
@@ -792,28 +840,15 @@ const smooth = x => x * x * (3 - 2 * x);
   let slowFrames = 0;   // adaptive resolution: if frames run slow for a while, drop the render scale so scrolling stays smooth
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setClearColor(0x09090b);
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x09090b, 5, 13);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
-  // dark studio with a few softboxes: reflections for the paint and carbon (deep colour + crisp highlights)
-  const studioEnv = (() => {
-    const st = new THREE.Scene(); st.background = new THREE.Color(0x040406);
-    const box = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 1, 1).multiplyScalar(k), side: THREE.DoubleSide }));
-      m.position.set(x, y, z); m.lookAt(0, 0, 0); st.add(m); };
-    box(5, 1.4, 0, 5, -.5, 6);    // overhead strip
-    box(.6, 4, -4, 1.5, 0, 4);    // left strip
-    box(.6, 4, 4, 1.5, 0, 4);     // right strip
-    box(3, .5, 0, 2, -5, 3);      // front kicker
-    box(3, .5, 0, 2.5, 5, 2.5);   // rear kicker
-    return pmrem.fromScene(st, 0).texture;
-  })();
-
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 60);
+  const bike = new THREE.Group(); scene.add(bike);
+  const cine = makeFX({ renderer, scene, camera, bike, reduced: RM });   // sky, road, reflections, particles, motion blur: see lib/fx.js
 
   /* lights */
   scene.add(new THREE.HemisphereLight(0x8899ff, 0x000814, 0.25));
@@ -821,14 +856,11 @@ const smooth = x => x * x * (3 - 2 * x);
   key.castShadow = true; key.shadow.mapSize.set(mobile() ? 1024 : 2048, mobile() ? 1024 : 2048);
   Object.assign(key.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 1, far: 14 });
   key.shadow.bias = -.0004; key.shadow.normalBias = .02; key.shadow.radius = 4; scene.add(key);
-  const rimR = new THREE.PointLight(0x3d7bff, 7, 9, 2); rimR.position.set(-2.5, 1.6, 2.2); scene.add(rimR);
-  const rimB = new THREE.PointLight(0x7fd6ff, 3, 9, 2); rimB.position.set(2.5, 1.2, 2.5); scene.add(rimB);
+  const rimR = new THREE.PointLight(0x3d7bff, 3.6, 9, 2); rimR.position.set(-2.5, 1.6, 2.2); scene.add(rimR);
+  const rimB = new THREE.PointLight(0x7fd6ff, 1.8, 9, 2); rimB.position.set(2.5, 1.2, 2.5); scene.add(rimB);
 
   /* ground: dark floor + an editing timeline the bike rides on.
      Time runs along -z (the bike's direction); tracks are lanes beside the bike. */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x08080a, roughness: .42, metalness: 0, envMapIntensity: .12 }));
-  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const PX = 120, LOOP = 24; // canvas px per world unit along time; length of one timeline loop
   const flat = (w, l, tex, op = .8) => {
@@ -894,6 +926,10 @@ const smooth = x => x * x * (3 - 2 * x);
   });
   track.add(loopGroup);
   const loopGroup2 = loopGroup.clone(); loopGroup2.position.z = -LOOP; track.add(loopGroup2);
+  const loopGroup3 = loopGroup.clone(); loopGroup3.position.z = LOOP; loopGroup3.children.filter(o => [-2.83, -2.77, -3.2, -2.95].some(x => Math.abs(o.position.x - x) < .012)).forEach(o => loopGroup3.remove(o)); track.add(loopGroup3);   // behind the bike, seen when the camera faces it (clips only: ruler marks would be too small to see there)
+  // the timeline fades out into the horizon glow instead of to black, and the motion blur treats it as road
+  track.traverse(o => { if (!o.isMesh || o.material.userData.fx) return; const m = cine.air(o.material); m.userData.fx = 1; m.depthWrite = false; m.opacity *= .82;
+    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', 'gl_FragColor.a *= 1. - smoothstep( fogNear, fogFar, fogDepth );'); }; m.customProgramCacheKey = () => 'fx-clip'; o.renderOrder = 1; });
   // track headers next to the playhead
   LANES.forEach(L => {
     const cv = document.createElement('canvas'); cv.width = 64; cv.height = 40; const c = cv.getContext('2d');
@@ -913,23 +949,16 @@ const smooth = x => x * x * (3 - 2 * x);
   phGlow.position.set(0, .2, 0); // glow removed (user)
   const tri = new THREE.Mesh(new THREE.CircleGeometry(.09, 3), new THREE.MeshBasicMaterial({ color: PH, toneMapped: false }));
   tri.rotation.x = -Math.PI / 2; tri.rotation.z = Math.PI / 2; tri.position.set(-3.0, .008, 0); // removed with the playhead
-  // soft contact shadow
-  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
-  const g = sc.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  rg.addColorStop(0, 'rgba(0,0,0,.85)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .003; scene.add(shadow);
   // speed streaks
-  const streaks = []; const stMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
-  for (let i = 0; i < 40; i++) {
-    const s = new THREE.Mesh(new THREE.BoxGeometry(.004, .004, .6 + Math.random() * 1.2), stMat);
+  const streaks = []; const stMat = cine.air(new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: 0 }));
+  for (let i = 0; i < 20; i++) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(.003, .003, .6 + Math.random() * 1.2), stMat);
     const side = Math.random() < .5 ? -1 : 1;
     s.position.set(side * (.75 + Math.random() * 1.4), .15 + Math.random() * 1.4, -10 + Math.random() * 20);
     scene.add(s); streaks.push(s);
   }
 
   /* bike */
-  const bike = new THREE.Group(); scene.add(bike);
   const wheels = [];
   const beam = new THREE.SpotLight(0xf4f8ff, 0, 9, .45, .85, 1.4);
   scene.add(beam); scene.add(beam.target);
@@ -950,12 +979,12 @@ const smooth = x => x * x * (3 - 2 * x);
       for (let k = 4; k < T; k += 4) { if (warp) { x.moveTo(px + k, py + 1); x.lineTo(px + k, py + T - 1); } else { x.moveTo(px + 1, py + k); x.lineTo(px + T - 1, py + k); } }
       x.stroke();
     }
-    const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(6, 6); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
+    const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8; cine.U.tCarbon.value = tex;   // projected onto the panels in fx.js
     const lin = h => new THREE.Color(h).convertSRGBToLinear();
     // glossy: deep clearcoat + strong environment reflections, like the studio reference
     // base colours kept moderate: ACES tone mapping shifts very bright blues toward purple
-    const carbon = new THREE.MeshPhysicalMaterial({ map: tex, envMap: studioEnv, color: 0x4a4a52, metalness: .2, roughness: .38, clearcoat: .7, clearcoatRoughness: .03, envMapIntensity: .8, side: THREE.DoubleSide });
-    const blue = new THREE.MeshPhysicalMaterial({ color: lin(0x0b2ee2), envMap: studioEnv, metalness: 0, roughness: .34, clearcoat: .85, clearcoatRoughness: .01, envMapIntensity: .55, side: THREE.DoubleSide, toneMapped: false }); // Yamaha Icon Blue, kept out of ACES so it stays saturated
+    const carbon = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: .35, roughness: .4, clearcoat: .9, clearcoatRoughness: .04, side: THREE.DoubleSide });
+    const blue = new THREE.MeshPhysicalMaterial({ color: lin(0x0836d8), metalness: 0, roughness: .36, clearcoat: .9, clearcoatRoughness: .02, side: THREE.DoubleSide, toneMapped: false }); // Yamaha Icon Blue, kept out of ACES so it stays saturated
     const black = new THREE.MeshStandardMaterial({ color: lin(0x1a1a1d), metalness: .75, roughness: .34 });
     root.traverse(o => {
       if (!o.isMesh) return;
@@ -1039,7 +1068,7 @@ const smooth = x => x * x * (3 - 2 * x);
     x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv);
   };
   const glow = (c, size, pos) => {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(c), transparent: true, depthWrite: false, toneMapped: false })); cine.air(sp.material, true);
     sp.scale.set(size, size, 1); sp.position.copy(pos); bike.add(sp); return sp;
   };
   const boxOf = n => { const o = bike.getObjectByName(n); return o ? new THREE.Box3().setFromObject(o) : null; };
@@ -1070,6 +1099,7 @@ const smooth = x => x * x * (3 - 2 * x);
       const cone = (r, h, col) => { const g = new THREE.ConeGeometry(r, h, 18, 1, true); g.translate(0, h / 2, 0); g.rotateX(Math.PI / 2); // base at nozzle, tip backwards
         const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, map: ftex, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
         m.position.copy(out); m.quaternion.copy(q); m.visible = false; bike.add(m); return m; };
+      cine.exhaust(out);
       flame = cone(.045, .55, 0xff5a14); flameIn = cone(.024, .3, 0x9fdcff);
       flameGlow = glow('rgba(255,120,30,.9)', .32, out); flameGlow.material.opacity = 0;
       flameLight = new THREE.PointLight(0xff7a2a, 0, 2.2, 2); flameLight.position.copy(out); bike.add(flameLight);
@@ -1081,12 +1111,13 @@ const smooth = x => x * x * (3 - 2 * x);
   gl.load('models/bike.glb', gltf => {
     const m = gltf.scene;
     applyLivery(m);
+    cine.dress(m, o => /^bodyshell00[25]$/.test(o.name) ? 'paint' : o.name === 'bodyshell001' ? 'carbon' : /^wheel_l[fr]|^bikedisc_[fr]/.test(o.name) ? 'wheel' : 'part');
     const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3());
     const sc = 2.1 / size.z; m.scale.setScalar(sc);
     box.setFromObject(m); const c = box.getCenter(new THREE.Vector3());
     m.position.set(-c.x, -box.min.y, -c.z);
     m.traverse(o => {
-      if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; if (o.material) o.material.envMapIntensity = .9; }
+      if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; if (o.material) o.material.envMapIntensity = /^bodyshell00[25]$/.test(o.name) ? .72 : 1.4; }
       if (/^wheel_l[fr]|^bikedisc_[fr]/.test(o.name)) {
         // spin each wheel part around the bike's X axis expressed in the part's local frame
         o.userData.axis = new THREE.Vector3(1, 0, 0).applyQuaternion(o.quaternion.clone().invert());
@@ -1096,8 +1127,11 @@ const smooth = x => x * x * (3 - 2 * x);
     bike.add(m);
     box.setFromObject(bike);
     const front = box.min.z;
-    beam.position.set(0, .78, front + .12); beam.target.position.set(0, 0, front - 4); beam.intensity = 5.5;
+    beam.position.set(0, .78, front + .12); beam.target.position.set(0, 0, front - 4); beam.intensity = 20;
     addBikeFx();
+    { const V = THREE.Vector3, F = boxOf('wheel_lfchild'), R = boxOf('wheel_lrchild'), hl = boxOf('headlight_l');
+      if (F && R) cine.wheelHubs(F.getCenter(new V()), R.getCenter(new V()), (F.max.y - F.min.y) / 2);
+      if (hl) { const c = hl.getCenter(new V()); c.z = hl.min.z - .02; cine.headlight(c, new V(0, -.05, front - 3.1)); } }
     real = Math.max(real, 80);
     loadRider();
   }, e => { if (e.total) real = Math.min(80, e.loaded / e.total * 80); else real = Math.min(75, real + 4); },
@@ -1105,13 +1139,14 @@ const smooth = x => x * x * (3 - 2 * x);
 
   // rider (Jatin), seated in a tuck on the bike; moves with the bike group
   function loadRider() {
-    const done = () => { real = 100; ready = true; intro = 0; };
+    const done = () => Promise.race([cine.ready, new Promise(r => setTimeout(r, 2500))]).then(() => { real = 100; ready = true; intro = 0; });   // lighting and shading are in place before the loader lifts
     gl.load('models/rider.glb', gltf => {
       const m = gltf.scene, w = new THREE.Group();
       m.rotation.y = Math.PI; m.scale.setScalar(.6); w.add(m);
       const b = new THREE.Box3().setFromObject(w), ce = b.getCenter(new THREE.Vector3());
       m.position.set(-ce.x, -b.min.y, -ce.z);
-      m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; if (o.material) o.material.envMapIntensity = .6; } });
+      cine.dress(m, () => 'rider');
+      m.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; if (o.material) { o.material.envMapIntensity = 1.35; o.material.normalScale.multiplyScalar(.7); } } });
       // fitted so both palms sit on the clip-on grips: palm midpoint (pm) is mapped onto the grip midpoint
       w.position.set(.025 - .0035, .31 - .9215, .02 + .4065); w.rotation.z = .06;
       const fitG = new THREE.Group(); fitG.add(w); fitG.position.set(0, .91, -.372); fitG.rotation.y = .066; fitG.scale.setScalar(.9);
@@ -1146,7 +1181,7 @@ const smooth = x => x * x * (3 - 2 * x);
   const camPos = new THREE.Vector3(6, 3, -8), camTgt = new THREE.Vector3(0, .5, 0);
   const footEl = $('footer'); let liftSm = 0;
   const orb = { r: null, th: 0, y: 0 };
-  let shift = 0, intro = RM ? 1 : -1, lastY = scrollY, vel = 0, dist = 0, mx = 0, my = 0, throttle = 0, thrSm = 0, lean = 0, surge = 0, pitch = 0, svSm = 0;
+  let shift = 0, intro = RM ? 1 : -1, lastY = scrollY, vel = 0, dist = 0, mx = 0, my = 0, throttle = 0, thrSm = 0, lean = 0, surge = 0, svSm = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
   addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; if (e.target === canvas || e.target.closest('section') && !e.target.closest('a,button,.panel,.skill')) throttle = 1; });
   addEventListener('pointerup', () => throttle = 0);
@@ -1161,7 +1196,7 @@ const smooth = x => x * x * (3 - 2 * x);
 
   function resize() {
     const w = innerWidth, h = innerHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); measure();
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); cine.resize(); measure();
   }
   addEventListener('resize', resize); addEventListener('load', measure); resize();
 
@@ -1210,17 +1245,17 @@ const smooth = x => x * x * (3 - 2 * x);
 
     // motion
     wheels.forEach(w => w.rotateOnAxis(w.userData.axis, -speedSm * dt * 3 / .33));
-    const lz = dist % LOOP; loopGroup.position.z = lz; loopGroup2.position.z = lz - LOOP;
+    const lz = dist % LOOP; loopGroup.position.z = lz; loopGroup2.position.z = lz - LOOP; loopGroup3.position.z = lz + LOOP;
     { const cd = camera.position.length(), nz = Math.abs(camera.position.z) / Math.max(.001, cd);
       phGlow.material.opacity = (.7 + Math.sin(time * 6) * .15) * (1 - .8 * nz * nz);   // head-on it would read as a flat band, so it fades
-      scene.fog.near = Math.max(4, cd + 1.2); scene.fog.far = scene.fog.near + 5.5; }        // the bike is never fogged, even from far camera shots
+      scene.fog.near = Math.max(4, cd + 1.2); scene.fog.far = scene.fog.near + 26; }        // the bike is never fogged, even from far camera shots
     // scroll drives the bike: it leans into the scroll, surges forward when you scroll down, squats back scrolling up
     { svSm += ((RM ? 0 : Math.max(-1, Math.min(1, (window.__scrollV || 0) / 3200))) - svSm) * (1 - Math.exp(-dt * 3)); const sv = svSm; const k = 1 - Math.exp(-dt * 3);
       lean += ((-mx * .06 - sv * .09) - lean) * k;
       surge += ((-sv * .18) - surge) * (1 - Math.exp(-dt * 2));
-      pitch += ((sv > 0 ? -sv * .035 : -sv * .02) + thrSm * -.025 - pitch) * k;
-      bike.rotation.z = lean; bike.rotation.x = pitch; bike.position.z = surge;
-      bike.position.y = RM ? 0 : Math.sin(time * 18) * .0015 * speedSm; }
+// both tyres stay on the road: no nose-dive, only lean and surge (.0029 levels the two wheels of the model)
+      bike.rotation.z = lean; bike.rotation.x = .0029; bike.position.z = surge;
+      bike.position.y = -.005 + (RM ? 0 : Math.sin(time * 18) * .0004 * speedSm); }
     thrSm += (throttle - thrSm) * (1 - Math.exp(-dt * 6));
     if (flame) {
       const on = thrSm > .03, fl = .75 + Math.random() * .5;
@@ -1232,7 +1267,7 @@ const smooth = x => x * x * (3 - 2 * x);
     const blinkOn = RM ? false : (time % 1) < .5; hazards.forEach(h => { if (h.light) h.light.intensity = blinkOn ? h.on : 0; else if (h.mat) h.mat.emissiveIntensity = blinkOn ? h.on : 0; else h.material.opacity = blinkOn ? .85 : 0; });
     headGlows.forEach(g => g.material.opacity = .6);
     const fov = 32 + (RM ? 0 : thrSm * 6); if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
-    stMat.opacity = RM ? 0 : Math.min(.75, Math.max(0, (speedSm - 1.2) * .12) + thrSm * .45);
+    stMat.opacity = RM ? 0 : Math.min(.24, Math.max(0, (speedSm - 1.2) * .04) + thrSm * .06);
     streaks.forEach(s => { s.position.z += speedSm * dt * 6; if (s.position.z > 10) s.position.z = -10; });
 
     // HUD
@@ -1258,8 +1293,9 @@ const smooth = x => x * x * (3 - 2 * x);
     }
     if (!HAS_GSAP || RM) prog.style.height = (scrollY / Math.max(1, document.body.scrollHeight - innerHeight) * 100) + '%';
 
-    if (dt > .028) { if (++slowFrames > 45 && pr > .85) { pr = Math.max(.85, pr - .2); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); slowFrames = 0; } } else slowFrames = Math.max(0, slowFrames - 1);
-    renderer.render(scene, camera);
+    // slow device: first the reflection goes, then the blur, then the resolution
+    if (dt > .028) { if (++slowFrames > 45) { slowFrames = 0; if (!cine.stepDown() && pr > .85) { pr = Math.max(.85, pr - .2); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); cine.resize(); } } } else slowFrames = Math.max(0, slowFrames - 1);
+    cine.render({ time, dist, speed: speedSm, thr: thrSm });
     requestAnimationFrame(loop);
   })();
 })();
