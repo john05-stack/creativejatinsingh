@@ -13,6 +13,8 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
 <meta name="description" content="Jatin Singh, a video editor in New Delhi with 4 years of experience and 35+ clients. YouTube videos, reels, podcasts, event films and AI ad videos." />
 <meta name="theme-color" content="#09090b" />
 <meta name="claude:search" content="A dark, cinematic personal portfolio for a video editor. A blue sport bike with a rider rendered in 3D rides along a video-editing timeline of clips, audio waveforms and a playhead while the camera moves around it on scroll, with a timecode and speed readout. Sections cover about, editing toolkit, showreel, work history and contact." />
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="models/bike.glb" as="fetch" crossorigin />
 <link rel="preload" href="models/rider.glb" as="fetch" crossorigin />
 <style>
@@ -21,7 +23,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   @font-face{font-family:'Grotesk';src:url(fonts/grotesk-600.woff2) format('woff2');font-weight:600;font-display:swap}
   @font-face{font-family:'Mono';src:url(fonts/mono.woff2) format('woff2');font-display:swap}
 
-  :root{--bg:#09090b;--bg2:#0e0e11;--card:#141418;--line:#26262d;--text:#f2f2f4;--muted:#8b8b96;--accent:#3d7bff}
+  :root{--bg:#09090b;--bg2:#0e0e11;--card:#141418;--line:#26262d;--text:#f2f2f4;--muted:#8b8b96;--accent:#3d7bff;--accent2:#ff7a1a}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}
@@ -34,7 +36,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   .mono{font-family:'Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
   .wrap{max-width:1240px;margin:0 auto;padding:0 28px;width:100%}
   .accent{color:var(--accent)}
-  ::selection{background:var(--accent);color:#fff}
+  ::selection{background:var(--accent2);color:#120800}
 
   /* ---------- 3D stage ---------- */
   #stage{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;z-index:0;display:block}
@@ -84,22 +86,18 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   nav.solid{padding:12px 0;background:rgba(9,9,11,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.06)}
   nav .wrap{display:flex;justify-content:space-between;align-items:center;max-width:none;padding:0 32px}
   .logo{display:inline-flex;align-items:center;gap:12px;line-height:1}
-  .lg-mark{width:40px;height:40px;flex:none;overflow:visible}
-  .lg-mark path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-  .lg-mark text{font-family:'Display';font-weight:800;font-size:27px;fill:#f4f5f8}
-  .lg-mark .lg-ph{fill:#ff4d4d;opacity:0;transform:translateX(-12px);transition:opacity .25s,transform .6s cubic-bezier(.2,.8,.2,1)}
-  .logo:hover .lg-in{transform:translateX(-3px)}.logo:hover .lg-out{transform:translateX(3px)}
-  .logo:hover .lg-ph{opacity:.9;transform:translateX(12px)}
+  .lg-mark{width:44px;height:44px;flex:none;display:block;border-radius:11px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .logo:hover .lg-mark{transform:rotate(-8deg) translateY(-2px)}
   .lg-word{display:flex;flex-direction:column;gap:5px}
   .lg-word b{font-family:'Display';font-weight:800;font-size:21px;letter-spacing:.08em;color:#f4f5f8}
   .lg-word small{font-family:'Mono';font-size:9.5px;letter-spacing:.22em;color:var(--muted)}
-  @media (max-width:560px){.lg-mark{width:34px;height:34px}.lg-word b{font-size:17px}.lg-word small{font-size:8px;letter-spacing:.16em}}
+  @media (max-width:560px){.lg-mark{width:38px;height:38px;border-radius:9px}.lg-word b{font-size:17px}.lg-word small{font-size:8px;letter-spacing:.16em}}
   @media (max-width:560px){.lg-word small{display:none}}
   .links{display:flex;gap:26px;color:var(--muted)}
   .links a{transition:color .2s}
   .links a:hover,.links a.active{color:var(--text)}
-  .links a.active::before{content:"[ ";color:var(--accent)}
-  .links a.active::after{content:" ]";color:var(--accent)}
+  .links a.active::before{content:"[ ";color:var(--accent2)}
+  .links a.active::after{content:" ]";color:var(--accent2)}
   .btn{display:inline-block;padding:13px 26px;border-radius:40px;font-weight:600;font-size:14px;transition:background-color .25s,color .25s,transform .25s,box-shadow .25s;cursor:pointer;border:0;font-family:inherit}
   .btn-red{background:#2a66f2;color:#fff}
   /* ===== Apple-style glass: frosted body, bevel + emboss, silver "editor" edge; on hover the edge runs blue <-> silver ===== */
@@ -159,12 +157,13 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   body.end .hud,body.end .throttle{opacity:0;pointer-events:none}
   .throttle{position:fixed;right:178px;bottom:26px;z-index:56;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--accent);background:rgba(9,9,11,.7);color:var(--text);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;transition:opacity .3s,background .2s,transform .15s;box-shadow:0 0 0 0 rgba(61,123,255,.5)}
   .throttle:hover{background:rgba(61,123,255,.18)}
-  .throttle.on{background:var(--accent);transform:scale(.92);box-shadow:0 0 24px rgba(255,120,30,.6);color:#fff}
+  .throttle.on{background:var(--accent2);transform:scale(.92);box-shadow:0 0 24px rgba(255,122,26,.6);color:#1a0c00}
   body.dense .hud,body.dense .throttle{opacity:0;pointer-events:none}
   .hud-sec{left:32px;bottom:calc(28px + env(safe-area-inset-bottom))}
   .hud-sec b{color:var(--text);font-weight:400}
   .hud-speed{right:32px;bottom:calc(22px + env(safe-area-inset-bottom));text-align:right}
-  .hud-speed .v{font-family:'Display';font-weight:800;font-size:52px;line-height:.9;color:var(--text)}
+  .hud-speed .v{font-family:'Display';font-weight:800;font-size:52px;line-height:.9;color:var(--text);transition:color .35s}
+  .hud-speed.red .v,.hud-speed.red .g{color:var(--accent2)}.hud-speed.red .g{border-color:rgba(255,122,26,.5)}
   .hud-speed .g{display:inline-block;border:1px solid var(--line);padding:2px 9px;margin-left:10px;color:var(--accent)}
   .hud-speed .tc{color:var(--text);font-size:13px;letter-spacing:.08em;margin-bottom:6px;display:flex;align-items:center;gap:8px;justify-content:flex-end}
   .rec{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:blink 2s infinite}
@@ -195,7 +194,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
   #hero p,.panel p{text-shadow:0 1px 12px rgba(0,0,0,.8)}
   .tag{display:flex;align-items:center;gap:10px;color:var(--muted);margin-bottom:20px}
   .tag::before{flex:none}
-  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px rgba(255,122,26,.55)}
   #hero h1{font-size:clamp(68px,10.5vw,160px);line-height:.88;letter-spacing:.01em}
   #hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--text)}
   #hero h1 .sur{color:var(--accent)}
@@ -494,7 +493,7 @@ addEventListener('loader:done',function(){until=Date.now()+2500});
 <!-- HUD -->
 <nav>
   <div class="wrap">
-    <div class="left"><a href="#hero" class="logo" aria-label="Jatin Singh, back to top"><svg class="lg-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="lg-in" d="M13 7H7v30h6"/><path class="lg-out" d="M31 7h6v30h-6"/><text x="22" y="31.5" text-anchor="middle">J</text><rect class="lg-ph" x="21.2" y="3" width="1.6" height="38" rx=".8"/></svg><span class="lg-word"><b>JATIN SINGH</b><small>VIDEO EDITOR · NEW DELHI</small></span></a></div>
+    <div class="left"><a href="#hero" class="logo" aria-label="Jatin Singh, back to top"><img class="lg-mark" src="img/logo-mark.webp" width="44" height="44" alt="" aria-hidden="true"><span class="lg-word"><b>JATIN SINGH</b><small>VIDEO EDITOR · NEW DELHI</small></span></a></div>
     <div class="links mono">
       <a href="#about">About</a><a href="#skills">Toolkit</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </div>
@@ -1250,7 +1249,7 @@ const smooth = x => x * x * (3 - 2 * x);
     contentEls.forEach(el => bandIO.observe(el)); };
   mkBand(); addEventListener('resize', () => { clearTimeout(mkBand.t); mkBand.t = setTimeout(mkBand, 200); });
   let hudBoxes = []; const measureHud = () => { hudBoxes = hudEls.map(e => e.getBoundingClientRect()).filter(r => r.width); }; addEventListener('resize', measureHud); setTimeout(measureHud, 500);
-  const tcEl = $('#tc'), kmh = $('#kmh'), gear = $('#gear'), hudN = $('#hud-n'), hudName = $('#hud-name'), prog = $('#prog');
+  const hudSpeedEl = $('.hud-speed'), tcEl = $('#tc'), kmh = $('#kmh'), gear = $('#gear'), hudN = $('#hud-n'), hudName = $('#hud-name'), prog = $('#prog');
   const navLinks = $$('.links a'); const gears = ['N', '1', '2', '3', '4', '5', '6'];
   let lastSec = -1;
   const clock = new THREE.Clock(); let speedSm = 0;
@@ -1312,7 +1311,7 @@ const smooth = x => x * x * (3 - 2 * x);
     streaks.forEach(s => { s.position.z += speedSm * dt * 6; if (s.position.z > 10) s.position.z = -10; });
 
     // HUD
-    kmh.textContent = Math.round(speedSm * 38);
+    kmh.textContent = Math.round(speedSm * 38); hudSpeedEl.classList.toggle('red', speedSm * 38 > 200);   // redline
     { const fr = Math.floor((12 + dist) * 25), ff = fr % 25, ss = Math.floor(fr / 25) % 60, mm = Math.floor(fr / 1500) % 60, p2 = n => String(n).padStart(2, '0');
       tcEl.textContent = '00:' + p2(mm) + ':' + p2(ss) + ':' + p2(ff); }
     if (st.i !== lastSec) {
